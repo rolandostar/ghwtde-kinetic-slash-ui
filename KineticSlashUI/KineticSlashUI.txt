@@ -1,0 +1,4333 @@
+Unknown [GHWT_HEADER]
+
+SectionInteger kinetic_ui_loaded 1
+SectionString kinetic_ui_version "1.1.0"
+SectionInteger kinetic_fc_tex_loaded 0
+SectionInteger kinetic_gm_is_career 0
+SectionInteger kinetic_last_mm_idx 0
+SectionInteger kinetic_last_gm_idx 0
+SectionInteger kinetic_last_opt_idx 0
+SectionInteger kinetic_last_prac_idx 0
+SectionInteger kinetic_sl_queue_count 0
+SectionQBKey kinetic_last_sl_song None
+SectionInteger KS_Options_Ext_Version 1
+SectionArray KS_Options_Extensions
+{
+	Floats [0.00000, 0.00000]
+}
+
+SectionStruct ui_setlist_camera
+{
+	StructHeader
+	{
+		StructQBKey ControlScript = CameraCuts_HandCam
+		StructStruct params
+		{
+			StructHeader
+			{
+				StructFloatX3 Pos
+				{
+					Floats [-4.37069, 1.66036, 13.4627]
+				}
+				StructFloatX3 Quat
+				{
+					Floats [0.0152450, 0.972837, -0.0674480]
+				}
+				StructFloat FOV = 60.00
+			}
+		}
+		StructFloat time = 0.45
+		StructQBString TransitionDOF = DOF_CloseUp02_tod_manager
+		StructQBString DOF = DOF_UIblur_tod_manager
+	}
+}
+
+SectionStruct ui_kinetic_mm_quickplay_camera
+{
+	StructHeader
+	{
+		StructQBKey ControlScript = CameraCuts_HandCam
+		StructStruct params
+		{
+			StructHeader
+			{
+				StructFloatX3 Pos
+				{
+					Floats [7.13326, 1.08110, 4.96388]
+				}
+				StructFloatX3 Quat
+				{
+					Floats [-0.0518460, 0.782887, 0.0658370]
+				}
+				StructFloat FOV = 64.00
+			}
+		}
+		StructFloat time = 0.68
+		StructQBString TransitionDOF = DOF_CloseUp02_tod_manager
+		StructQBString DOF = DOF_UIblur_tod_manager
+	}
+}
+
+SectionStruct ui_kinetic_mm_career_camera
+{
+	StructHeader
+	{
+		StructQBKey ControlScript = CameraCuts_HandCam
+		StructStruct params
+		{
+			StructHeader
+			{
+				StructFloatX3 Pos
+				{
+					Floats [6.82000, 3.82000, 8.04000]
+				}
+				StructFloatX3 Quat
+				{
+					Floats [0.0920000, 0.538400, -0.102400]
+				}
+				StructFloat FOV = 55.00
+			}
+		}
+		StructFloat time = 0.68
+		StructQBString TransitionDOF = DOF_CloseUp02_tod_manager
+		StructQBString DOF = DOF_UIblur_tod_manager
+	}
+}
+
+SectionStruct ui_kinetic_mm_online_camera
+{
+	StructHeader
+	{
+		StructQBKey ControlScript = CameraCuts_HandCam
+		StructStruct params
+		{
+			StructHeader
+			{
+				StructFloatX3 Pos
+				{
+					Floats [7.62686, 1.77095, -0.815766]
+				}
+				StructFloatX3 Quat
+				{
+					Floats [0.0534640, 0.813149, -0.0756520]
+				}
+				StructFloat FOV = 64.00
+			}
+		}
+		StructFloat time = 0.68
+		StructQBString TransitionDOF = DOF_CloseUp02_tod_manager
+		StructQBString DOF = DOF_UIblur_tod_manager
+	}
+}
+
+Script KineticSlashUI_Load [
+	:i $printf$%s("[KineticSlashUI] v%v loaded! Event-driven UI (0 watchers, 0 polling) + native Menu Popup theme!")$v$ = (~$kinetic_ui_version$)
+	:i $change$${StructFloat default_camera_transition_time = 0.65}$
+	:i $ks_entry$ = :s{
+		:i $Title$ = %s("Kinetic Slash")
+		:i $value$ = $kinetic_slash$
+		:i $value_string$ = %s("kinetic_slash")
+	:i :s}
+	:i $[6f2c7249]$$id$ = $[1b1562e7]$$element$ = %GLOBAL%$ks_entry$
+	:i $[67da6f76]$(~$[f26e4c1f]$->$[76be7b6c]$)
+	:i $change$${
+		StructStruct ui_boot_iis_camera
+		{
+			StructHeader
+			{
+				StructQBKey ControlScript = CameraCuts_HandCam
+				StructStruct params
+				{
+					StructHeader
+					{
+						StructFloatX3 Pos
+						{
+							Floats [0.444145, 1.67508, 5.64260]
+						}
+						StructFloatX3 Quat
+						{
+							Floats [0.0914440, -0.749002, 0.105756]
+						}
+						StructFloat FOV = 60.00
+					}
+				}
+				StructFloat time = 0.00
+			}
+		}
+	}$
+	:i $change$${
+		StructStruct ui_mainmenu_camera
+		{
+			StructHeader
+			{
+				StructQBKey ControlScript = CameraCuts_HandCam
+				StructStruct params
+				{
+					StructHeader
+					{
+						StructFloatX3 Pos
+						{
+							Floats [0.444145, 1.67508, 5.64260]
+						}
+						StructFloatX3 Quat
+						{
+							Floats [0.0914440, -0.749002, 0.105756]
+						}
+						StructFloat FOV = 60.00
+					}
+				}
+				StructFloat time = 0.65
+				StructQBString TransitionDOF = DOF_CloseUp02_tod_manager
+				StructQBString DOF = DOF_UIblur_tod_manager
+			}
+		}
+	}$
+	:i $change$${
+		StructStruct ui_game_mode_camera
+		{
+			StructHeader
+			{
+				StructQBKey ControlScript = CameraCuts_HandCam
+				StructStruct params
+				{
+					StructHeader
+					{
+						StructFloatX3 Pos
+						{
+							Floats [-0.204085, 2.36314, 5.55875]
+						}
+						StructFloatX3 Quat
+						{
+							Floats [0.0881230, -0.824037, 0.153621]
+						}
+						StructFloat FOV = 62.00
+					}
+				}
+				StructFloat time = 0.68
+				StructQBString TransitionDOF = DOF_CloseUp02_tod_manager
+				StructQBString DOF = DOF_UIblur_tod_manager
+			}
+		}
+	}$
+	:i $change$$ui_options_camera$ = (~$ui_kinetic_mm_online_camera$)
+	:i $change$${
+		StructStruct ui_boot_iis_camera
+		{
+			StructHeader
+			{
+				StructStruct params
+				{
+					StructHeader
+					{
+						StructFloatX3 Pos
+						{
+							Floats [0.444145, 1.67508, 5.64260]
+						}
+						StructFloatX3 Quat
+						{
+							Floats [0.0914440, -0.749002, 0.105756]
+						}
+						StructFloat FOV = 60.00
+					}
+				}
+				StructFloat time = 0.00
+			}
+		}
+	}$
+	:i endfunction
+]
+
+Script 0x81e60bf0 [
+	:i if $GotParam$$out$
+		:i $[95bb2dd3]$$Data$ = (~$[9a548aab]$)$no_sound$
+		:i return
+	:i endif
+	:i if $ScreenElementExists$$id$ = $[fd67312d]$
+		:i $[fd67312d]$.$se_setprops$$alpha$ = %f(0.0)
+	:i endif
+	:i if $ScreenElementExists$$id$ = $[53dbad23]$
+		:i $[53dbad23]$.$se_setprops$$alpha$ = %f(0.0)
+	:i endif
+	:i if $ScreenElementExists$$id$ = $[4eb295f0]$
+		:i $[4eb295f0]$.$se_setprops$$alpha$ = %f(0.0)
+	:i endif
+	:i if $ScreenElementExists$$id$ = $[aa15f0c6]$
+		:i $[aa15f0c6]$.$se_setprops$$alpha$ = %f(0.0)
+	:i endif
+	:i $change$$[5924176a]$ = %i(1)
+	:i endfunction
+]
+
+Script ui_create_mainmenu [
+	:i $spawnscriptnow$${StructQBKey KineticMainMenu_Enter}$
+	:i endfunction
+]
+
+Script KineticMainMenu_Enter [
+	:i if $ScriptIsRunning$${StructQBKey handle_signin_changed}$
+		:i $mark_safe_for_shutdown$
+		:i return
+	:i endif
+	:i $change$${StructInt respond_to_signin_changed = 0}$
+	:i $change$${StructQBKey respond_to_signin_changed_func = main_menu_signin_changed}$
+	:i $change$${StructInt in_join_band_screens = 0}$
+	:i $change$${StructQBKey game_mode = p1_quickplay}$
+	:i $change$${StructInt current_num_players = 1}$
+	:i $change$${StructInt should_reset_gig_posters_selection = 1}$
+	:i $change$${StructInt setlist_previous_tier = 1}$
+	:i $change$${StructInt setlist_previous_song = 0}$
+	:i $change$${StructQBKey setlist_previous_tab = tab_setlist}$
+	:i $change$${StructInt end_credits = 0}$
+	:i $change$${StructQBKey rich_presence_context = presence_menus}$
+	:i $NetSessionFunc$${StructQBKey func = removeallcontrollers}$
+	:i $fadetoblack$${
+		StructQBKey Off
+		StructFloat alpha = 1.00
+		StructFloat time = 0.10000000149011612
+		StructInt z_priority = 100
+		StructQBKey no_wait
+	}$
+	:i $reset_quickplay_song_list$
+	:i $cas_destroy_all_characters$
+	:i $reset_character_ids$
+	:i $band_builder_clear_random_appearances$
+	:i $frontend_load_soundcheck$
+	:i $reset_all_special_events$
+	:i $clear_exclusive_devices$
+	:i $disable_pause$
+	:i $UnPauseGame$
+	:i $spawnscriptnow$${StructQBKey menu_music_on}$
+	:i $KineticMainMenu_Build$
+	:i $destroy_loading_screen$
+	:i endfunction
+]
+
+Script ui_create_game_mode [
+	${StructQBKey mode = career}$
+	:i $reset_character_ids$
+	:i $sanity_check_fix_deleted_characters$
+	:i $band_builder_clear_random_appearances$
+	:i $change$${StructQBKey game_mode = p1_quickplay}$
+	:i $change$${StructInt current_num_players = 1}$
+	:i $change$${StructInt in_join_band_screens = 0}$
+	:i $change$${StructInt first_character_hub_enter = 1}$
+	:i $change$${StructInt respond_to_signin_changed = 0}$
+	:i $change$${StructQBKey respond_to_signin_changed_func = main_menu_signin_changed}$
+	:i $clear_exclusive_devices$
+	:i $change$${StructQBKey band_mode_menu_tags = None}$
+	:i $change$${StructQBKey band_mode_mode = None}$
+	:i if (%GLOBAL%$mode$ = $career$)
+		:i $change$$kinetic_gm_is_career$ = %i(1)
+	:i else
+		:i $change$$kinetic_gm_is_career$ = %i(0)
+	:i endif
+	:i $KineticModeSelect_Build$
+	:i endfunction
+]
+
+Script ui_create_options [
+	:i $change$${StructQBKey rich_presence_context = presence_menus}$
+	:i $change$${StructInt respond_to_signin_changed = 1}$
+	:i $change$${StructQBKey respond_to_signin_changed_func = None}$
+	:i $KineticOptions_Build$
+	:i endfunction
+]
+
+Script new_create_select_practice_mode [
+	:i $Menu_Music_Off$
+	:i $BG_Crowd_Front_End_Silence$
+	:i while
+		:i if (~$g_training_loading_done$ = %i(1))
+			:i continue
+		:i endif
+		:i $wait$${
+			StructInt 1
+			StructQBKey gameframe
+		}$
+	:i loop_to
+	:i $disable_pause$
+	:i $UnPauseGame$
+	:i $KineticPractice_Build$
+	:i $destroy_loading_screen$
+	:i $destroy_crowd_models$
+	:i $startrendering$
+	:i endfunction
+]
+
+Script ui_create_select_difficulty [
+	:i $spawnscriptnow$$select_difficulty_show_movie$$params$ = :s{ isNull :s}
+	:i $spawnscriptnow$${StructQBKey KineticDiff_WaitAndBuild}$
+	:i endfunction
+]
+
+Script KineticDiff_WaitAndBuild [
+	:i $tries$ = %i(0)
+	:i while
+		:i if $ScreenElementExists$$id$ = $DifficultyInterface$
+			:i if NOT $ScreenElementExists$$id$ = $kinetic_diff_marker$
+				:i $wait$%i(1)$gameframe$
+				:i if $ScreenElementExists$$id$ = $DifficultyInterface$
+					:i if NOT $ScreenElementExists$$id$ = $kinetic_diff_marker$
+						:i $KineticDifficulty_Build$
+					:i endif
+				:i endif
+			:i endif
+			:i return
+		:i endif
+		:i $tries$ = (%GLOBAL%$tries$ + %i(1))
+		:i if (%GLOBAL%$tries$ > %i(90))
+			:i return
+		:i endif
+		:i $wait$%i(1)$gameframe$
+	:i loop_to
+	:i endfunction
+]
+
+Script ui_destroy_select_difficulty [
+	:i $generic_ui_destroy$
+	:i if $ScreenElementExists$${StructQBKey id = DifficultyInterface}$
+		:i $spawnscriptnow$${StructQBKey ui_destroy_select_difficulty_spawned}$
+	:i endif
+	:i $destroy_viewport_ui$
+	:i $set_focus_color$
+	:i $set_unfocus_color$
+	:i if NOT $ScreenElementExists$$id$ = $[c5197c46]$
+		:i if $ScreenElementExists$$id$ = $kinetic_setlist_vmenu$
+			:i $spawnscriptnow$${StructQBKey KineticSetlist_RestoreFocus}$
+		:i endif
+	:i endif
+	:i endfunction
+]
+
+Script KineticSetlist_RestoreFocus [
+	:i $wait$%i(2)$gameframes$
+	:i if $ui_event_exists_in_stack$${StructString name = "play_song"}$
+		:i return
+	:i endif
+	:i if $ui_event_exists_in_stack$${StructString name = "gameplay"}$
+		:i return
+	:i endif
+	:i if $ScreenElementExists$$id$ = $[c5197c46]$
+		:i return
+	:i endif
+	:i if $ScreenElementExists$$id$ = $DifficultyInterface$
+		:i return
+	:i endif
+	:i if $ScreenElementExists$$id$ = $kinetic_setlist_vmenu$
+		:i if $ScreenElementExists$$id$ = $setlist_menu$
+			:i $LaunchEvent$$type$ = $unfocus$$target$ = $setlist_menu$
+			:i $setlist_menu$.$se_setprops$$block_events$$not_focusable$
+		:i endif
+		:i $KineticSetlist_BuildFooter$
+		:i $kinetic_setlist_vmenu$.$se_setprops$$unblock_events$
+		:i $LaunchEvent$$type$ = $focus$$target$ = $kinetic_setlist_vmenu$
+	:i endif
+	:i endfunction
+]
+
+Script wait_and_unblock_setlist_menu [
+	:i if $ScreenElementExists$$id$ = $setlist_menu$
+		:i $LaunchEvent$$type$ = $focus$$target$ = $setlist_menu$$Data$ = :s{$child_index$ = %GLOBAL%$selected_index$:s}
+		:i $setlist_menu$.$se_setprops$${StructQBKey block_events}$
+	:i endif
+	:i $wait$${
+		StructInt 1
+		StructQBKey gameframes
+	}$
+	:i if $ScreenElementExists$$id$ = $setlist_menu$
+		:i $setlist_menu$.$se_setprops$${StructQBKey unblock_events}$
+	:i endif
+	:i $startrendering$
+	:i if $ScreenElementExists$$id$ = $SetlistInterface$
+		:i if NOT $ScreenElementExists$$id$ = $kinetic_setlist_marker$
+			:i if NOT $ui_event_exists_in_stack$${StructString name = "play_song"}$
+				:i if NOT $ui_event_exists_in_stack$${StructString name = "gameplay"}$
+					:i $spawnscriptnow$${StructQBKey KineticSetlist_Build}$
+				:i endif
+			:i endif
+		:i endif
+	:i endif
+	:i endfunction
+]
+
+Script ui_destroy_setlist [
+	:i $KillSpawnedScript$${StructQBKey name = KineticSetlist_HeaderMarquee}$
+	:i $KillSpawnedScript$${StructQBKey name = KineticSetlist_MarqueeLoop}$
+	:i $KillSpawnedScript$${StructQBKey name = KineticQPO_WaitAndSkin}$
+	:i $KillSpawnedScript$${StructQBKey name = KineticSetlist_RestoreFocus}$
+	:i $KillSpawnedScript$${StructQBKey name = KineticSetlist_Build}$
+	:i $change$${StructInt kinetic_sl_queue_count = 0}$
+	:i $[61a2c2ff]$$type$ = $category$$unload$
+	:i $KillSpawnedScript$$ui_create_setlist_spawned$
+	:i if NOT ((~$top_rockers_enabled$) OR ($GotParam$$from_leaderboard$))
+		:i $spawnscriptnow$${StructQBKey destroy_setlist_songpreview_monitor}$
+		:i if NOT (~$game_mode$ = $practice$ OR ~$game_mode$ = $training$)
+			:i $menu_music_on$
+		:i endif
+	:i endif
+	:i if $ScreenElementExists$$id$ = $kinetic_setlist_marker$
+		:i $DestroyScreenElement$$id$ = $kinetic_setlist_marker$
+	:i endif
+	:i if $ScreenElementExists$$id$ = $kinetic_sl_curtain$
+		:i $DestroyScreenElement$$id$ = $kinetic_sl_curtain$
+	:i endif
+	:i if $ScreenElementExists$${StructQBKey id = SetlistInterface}$
+		:i $SetlistInterface$.$Die$
+	:i endif
+	:i $change$${
+		StructArray user_control_pill_color
+		{
+			ArrayInteger
+			[
+				20
+				20
+				20
+				155
+			]
+		}
+	}$
+	:i $change$${
+		StructArray user_control_pill_text_color
+		{
+			ArrayInteger
+			[
+				220
+				220
+				220
+				255
+			]
+		}
+	}$
+	:i $generic_ui_destroy$
+	:i $destroy_menu$$menu_id$ = $custom_setlist_helper_container$
+	:i endfunction
+]
+
+Script 0xcc39c619 [
+	:i $LoadPak$%s("pak/ui_quickplayoptions_wtde/ui_quickplayoptions_wtde.pak")$heap$ = $heap_global_pak$
+	:i $spawnscriptnow$$[dbabef42]$$params$ = :s{ isNull :s}
+	:i $spawnscriptnow$${StructQBKey KineticQPO_WaitAndSkin}$
+	:i endfunction
+]
+
+Script KineticQPO_WaitAndSkin [
+	:i $tries$ = %i(0)
+	:i while
+		:i if $ScreenElementExists$$id$ = $[c5197c46]$
+			:i if NOT $ScriptIsRunning$$[dbabef42]$
+				:i if NOT $ScreenElementExists$$id$ = :s{$[c5197c46]$$child$ = $kinetic_qpo_skin$:s}
+					:i $KineticQPO_Skin$
+				:i endif
+				:i continue
+			:i endif
+		:i endif
+		:i $tries$ = (%GLOBAL%$tries$ + %i(1))
+		:i if (%GLOBAL%$tries$ > %i(90))
+			:i return
+		:i endif
+		:i $wait$%i(1)$gameframe$
+	:i loop_to
+	:i while
+		:i if NOT $ScreenElementExists$$id$ = $[c5197c46]$
+			:i $KineticSetlist_RestoreFocus$
+			:i return
+		:i endif
+		:i $wait$%f(0.05)$seconds$
+	:i loop_to
+	:i endfunction
+]
+
+Script KineticUI_CreateChrome [
+	:s{$show_dossier$ = %i(1)$default_title$ = %s("")$default_desc$ = %s("")$z_base$ = %i(0):s}
+	:i if $ScreenElementExists$$id$ = %GLOBAL%$marker_id$
+		:i $DestroyScreenElement$$id$ = %GLOBAL%$marker_id$
+	:i endif
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$root_id$
+		:i $id$ = %GLOBAL%$marker_id$
+		:i $type$ = $ContainerElement$
+		:i $Pos$ = %vec2(0.0,0.0)
+		:i $dims$ = %vec2(1.0,1.0)
+	:i :s}
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$root_id$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(0.0,0.0)
+		:i $dims$ = %vec2(1280.0,720.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(8)%i(8)%i(12)%i(38):a}
+		:i $z_priority$ = (%GLOBAL%$z_base$ + %i(1))
+	:i :s}
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$root_id$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(-160.0,-140.0)
+		:i $dims$ = %vec2(700.0,1040.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(8)%i(8)%i(12)%i(244):a}
+		:i $rot_angle$ = %f(8.0)
+		:i $z_priority$ = (%GLOBAL%$z_base$ + %i(2))
+	:i :s}
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$root_id$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(524.0,-60.0)
+		:i $dims$ = %vec2(4.0,880.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(244)%i(63)%i(94)%i(238):a}
+		:i $rot_angle$ = %f(8.0)
+		:i $z_priority$ = (%GLOBAL%$z_base$ + %i(5))
+	:i :s}
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$root_id$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(534.0,-60.0)
+		:i $dims$ = %vec2(2.0,880.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(245)%i(158)%i(11)%i(175):a}
+		:i $rot_angle$ = %f(8.0)
+		:i $z_priority$ = (%GLOBAL%$z_base$ + %i(5))
+	:i :s}
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$root_id$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(52.0,596.0)
+		:i $dims$ = %vec2(28.0,5.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(34)%i(197)%i(94)%i(240):a}
+		:i $z_priority$ = (%GLOBAL%$z_base$ + %i(10))
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$root_id$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(86.0,596.0)
+		:i $dims$ = %vec2(28.0,5.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(239)%i(68)%i(68)%i(240):a}
+		:i $z_priority$ = (%GLOBAL%$z_base$ + %i(10))
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$root_id$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(120.0,596.0)
+		:i $dims$ = %vec2(28.0,5.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(234)%i(179)%i(8)%i(240):a}
+		:i $z_priority$ = (%GLOBAL%$z_base$ + %i(10))
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$root_id$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(154.0,596.0)
+		:i $dims$ = %vec2(28.0,5.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(59)%i(130)%i(246)%i(240):a}
+		:i $z_priority$ = (%GLOBAL%$z_base$ + %i(10))
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$root_id$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(188.0,596.0)
+		:i $dims$ = %vec2(28.0,5.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(249)%i(115)%i(22)%i(240):a}
+		:i $z_priority$ = (%GLOBAL%$z_base$ + %i(10))
+	:i :s}
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$root_id$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(0.0,656.0)
+		:i $dims$ = %vec2(1280.0,64.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(8)%i(8)%i(12)%i(244):a}
+		:i $z_priority$ = (%GLOBAL%$z_base$ + %i(22))
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$root_id$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(0.0,655.0)
+		:i $dims$ = %vec2(1280.0,1.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(38):a}
+		:i $z_priority$ = (%GLOBAL%$z_base$ + %i(23))
+	:i :s}
+
+	:i if (%GLOBAL%$show_dossier$ = %i(1))
+		:i $CreateScreenElement$:s{
+			:i $parent$ = %GLOBAL%$root_id$
+			:i $type$ = $SpriteElement$
+			:i $Pos$ = %vec2(775.0,487.0)
+			:i $dims$ = %vec2(458.0,144.0)
+			:i $just$ = :a{$left$$top$:a}
+			:i $texture$ = $white$
+			:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(38):a}
+			:i $z_priority$ = (%GLOBAL%$z_base$ + %i(9))
+		:i :s}
+		:i $CreateScreenElement$:s{
+			:i $parent$ = %GLOBAL%$root_id$
+			:i $type$ = $SpriteElement$
+			:i $Pos$ = %vec2(776.0,488.0)
+			:i $dims$ = %vec2(456.0,142.0)
+			:i $just$ = :a{$left$$top$:a}
+			:i $texture$ = $white$
+			:i $rgba$ = :a{%i(11)%i(11)%i(16)%i(236):a}
+			:i $z_priority$ = (%GLOBAL%$z_base$ + %i(10))
+		:i :s}
+		:i $CreateScreenElement$:s{
+			:i $parent$ = %GLOBAL%$root_id$
+			:i $local_id$ = $dossier_bar$
+			:i $type$ = $SpriteElement$
+			:i $Pos$ = %vec2(775.0,487.0)
+			:i $dims$ = %vec2(398.0,3.0)
+			:i $just$ = :a{$left$$top$:a}
+			:i $texture$ = $white$
+			:i $rgba$ = :a{%i(244)%i(63)%i(94)%i(255):a}
+			:i $z_priority$ = (%GLOBAL%$z_base$ + %i(11))
+		:i :s}
+		:i $CreateScreenElement$:s{
+			:i $parent$ = %GLOBAL%$root_id$
+			:i $type$ = $SpriteElement$
+			:i $Pos$ = %vec2(1173.0,487.0)
+			:i $dims$ = %vec2(60.0,3.0)
+			:i $just$ = :a{$left$$top$:a}
+			:i $texture$ = $white$
+			:i $rgba$ = :a{%i(245)%i(158)%i(11)%i(255):a}
+			:i $z_priority$ = (%GLOBAL%$z_base$ + %i(11))
+		:i :s}
+		:i $CreateScreenElement$:s{
+			:i $parent$ = %GLOBAL%$root_id$
+			:i $local_id$ = $dossier_title$
+			:i $type$ = $TextBlockElement$
+			:i $Pos$ = %vec2(798.0,500.0)
+			:i $dims$ = %vec2(412.0,34.0)
+			:i $just$ = :a{$left$$top$:a}
+			:i $internal_just$ = :a{$left$$center$:a}
+			:i $font$ = $fontgrid_title_a1$
+			:i $text$ = %GLOBAL%$default_title$
+			:i $internal_scale$ = %f(0.60)
+			:i $fit_width$ = $scale each line if larger$
+			:i $fit_height$ = $scale down if larger$
+			:i $scale_mode$ = $proportional$
+			:i $single_line$ = $true$
+			:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(255):a}
+			:i $z_priority$ = (%GLOBAL%$z_base$ + %i(12))
+		:i :s}
+		:i $CreateScreenElement$:s{
+			:i $parent$ = %GLOBAL%$root_id$
+			:i $local_id$ = $dossier_desc$
+			:i $type$ = $TextBlockElement$
+			:i $Pos$ = %vec2(798.0,538.0)
+			:i $dims$ = %vec2(412.0,82.0)
+			:i $just$ = :a{$left$$top$:a}
+			:i $internal_just$ = :a{$left$$top$:a}
+			:i $font$ = $[2e5a5f81]$
+			:i $text$ = %GLOBAL%$default_desc$
+			:i $internal_scale$ = %f(0.37)
+			:i $rgba$ = :a{%i(205)%i(210)%i(220)%i(230):a}
+			:i $single_line$ = $false$
+			:i $fit_width$ = $wrap$
+			:i $fit_height$ = $scale down if larger$
+			:i $scale_mode$ = $proportional$
+			:i $line_spacing$ = %f(1.10)
+			:i $z_priority$ = (%GLOBAL%$z_base$ + %i(12))
+		:i :s}
+	:i endif
+	:i endfunction
+]
+
+Script KineticUI_PrepareFooter [
+	:i $clean_up_user_control_helpers$
+	:i $change$$user_control_pill_color$ = :a{%i(0)%i(0)%i(0)%i(0):a}
+	:i $change$$user_control_pill_text_color$ = :a{%i(235)%i(240)%i(248)%i(255):a}
+	:i endfunction
+]
+
+Script KineticUI_FinishFooter [
+	:i if $ScreenElementExists$$id$ = $user_control_container$
+		:i $user_control_container$.$se_setprops$$Pos$ = %vec2(640.0,705.0)$Scale$ = %f(0.88)
+	:i endif
+	:i endfunction
+]
+
+Script KineticUI_CreateSubHeader [
+	:s{$z_base$ = %i(0):s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$root_id$
+		:i $type$ = $TextBlockElement$
+		:i $Pos$ = %vec2(52.0,92.0)
+		:i $dims$ = %vec2(380.0,54.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $internal_just$ = :a{$left$$center$:a}
+		:i $font$ = $fontgrid_title_a1$
+		:i $text$ = %GLOBAL%$title$
+		:i $internal_scale$ = %f(0.95)
+		:i $fit_width$ = $scale each line if larger$
+		:i $fit_height$ = $scale down if larger$
+		:i $scale_mode$ = $proportional$
+		:i $single_line$ = $true$
+		:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(255):a}
+		:i $use_shadow$ = $true$
+		:i $shadow_rgba$ = :a{%i(0)%i(0)%i(0)%i(180):a}
+		:i $shadow_offs$ = %vec2(2.0,2.0)
+		:i $z_priority$ = (%GLOBAL%$z_base$ + %i(12))
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$root_id$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(52.0,152.0)
+		:i $dims$ = %vec2(220.0,3.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(244)%i(63)%i(94)%i(255):a}
+		:i $z_priority$ = (%GLOBAL%$z_base$ + %i(12))
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$root_id$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(276.0,152.0)
+		:i $dims$ = %vec2(68.0,3.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(245)%i(158)%i(11)%i(240):a}
+		:i $z_priority$ = (%GLOBAL%$z_base$ + %i(12))
+	:i :s}
+	:i endfunction
+]
+
+Script KineticUI_SaveSelection [
+	:i if (%GLOBAL%$save_menu$ = %i(1))
+		:i $change$$kinetic_last_mm_idx$ = %GLOBAL%$item_idx$
+	:i elseif (%GLOBAL%$save_menu$ = %i(2))
+		:i $change$$kinetic_last_gm_idx$ = %GLOBAL%$item_idx$
+	:i elseif (%GLOBAL%$save_menu$ = %i(3))
+		:i $change$$kinetic_last_opt_idx$ = %GLOBAL%$item_idx$
+	:i elseif (%GLOBAL%$save_menu$ = %i(4))
+		:i $change$$kinetic_last_prac_idx$ = %GLOBAL%$item_idx$
+	:i endif
+	:i endfunction
+]
+
+Script KineticUI_AddItem [
+	:s{
+		$row_h$ = %f(60.0)
+		$bg_h$ = %f(50.0)
+		$bg_w$ = %f(350.0)
+		$text_w$ = %f(306.0)
+		$text_scale$ = %f(0.76)
+		$focus_scale$ = %f(0.88)
+		$text_y$ = %f(28.0)
+		$choose_params$ = :s{:s}
+		$accent_rgba$ = :a{%i(244)%i(63)%i(94)%i(255):a}
+		$bg_rgba$ = :a{%i(225)%i(29)%i(72)%i(72):a}
+		$save_menu$ = %i(0)
+		$item_idx$ = %i(0)
+		$z_base$ = %i(0)
+	:s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $current_menu$
+		:i $type$ = $ContainerElement$
+		:i $dims$ = ((%vec2(380.0,0.0)) + (%vec2(0.0,1.0) * %GLOBAL%$row_h$))
+		:i $just$ = :a{$left$$top$:a}
+		:i $event_handlers$ = :a{
+			:i :s{$focus$$KineticUI_Focus$:s}
+			:i :s{$unfocus$$KineticUI_Unfocus$:s}
+			:i :s{$pad_choose$%GLOBAL%$choose_script$$params$ = %GLOBAL%$choose_params$:s}
+		:i :a}
+	:i :s}
+	:i $cid$ = %GLOBAL%$id$
+	:i %GLOBAL%$cid$.$settags$:s{
+		:i $root_id$ = %GLOBAL%$root_id$
+		:i $label$ = %GLOBAL%$label$
+		:i $desc$ = %GLOBAL%$desc$
+		:i $text_scale$ = %GLOBAL%$text_scale$
+		:i $focus_scale$ = %GLOBAL%$focus_scale$
+		:i $text_y$ = %GLOBAL%$text_y$
+		:i $accent_rgba$ = %GLOBAL%$accent_rgba$
+		:i $save_menu$ = %GLOBAL%$save_menu$
+		:i $item_idx$ = %GLOBAL%$item_idx$
+	:i :s}
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$cid$
+		:i $local_id$ = $bg$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(0.0,4.0)
+		:i $dims$ = ((%vec2(1.0,0.0) * %GLOBAL%$bg_w$) + (%vec2(0.0,1.0) * %GLOBAL%$bg_h$))
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = %GLOBAL%$bg_rgba$
+		:i $alpha$ = %f(0.0)
+		:i $z_priority$ = (%GLOBAL%$z_base$ + %i(14))
+	:i :s}
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$cid$
+		:i $local_id$ = $bar$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(0.0,4.0)
+		:i $dims$ = ((%vec2(5.0,0.0)) + (%vec2(0.0,1.0) * %GLOBAL%$bg_h$))
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = %GLOBAL%$accent_rgba$
+		:i $rot_angle$ = %f(8.0)
+		:i $alpha$ = %f(0.0)
+		:i $z_priority$ = (%GLOBAL%$z_base$ + %i(16))
+	:i :s}
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$cid$
+		:i $local_id$ = $label$
+		:i $type$ = $TextBlockElement$
+		:i $Pos$ = ((%vec2(16.0,0.0)) + (%vec2(0.0,1.0) * %GLOBAL%$text_y$))
+		:i $dims$ = ((%vec2(1.0,0.0) * %GLOBAL%$text_w$) + (%vec2(0.0,1.0) * %GLOBAL%$bg_h$))
+		:i $just$ = :a{$left$$center$:a}
+		:i $internal_just$ = :a{$left$$center$:a}
+		:i $font$ = $fontgrid_title_a1$
+		:i $text$ = %GLOBAL%$label$
+		:i $internal_scale$ = %GLOBAL%$text_scale$
+		:i $fit_width$ = $scale each line if larger$
+		:i $fit_height$ = $scale down if larger$
+		:i $scale_mode$ = $proportional$
+		:i $single_line$ = $true$
+		:i $rgba$ = :a{%i(205)%i(210)%i(220)%i(165):a}
+		:i $use_shadow$ = $true$
+		:i $shadow_rgba$ = :a{%i(0)%i(0)%i(0)%i(160):a}
+		:i $shadow_offs$ = %vec2(2.0,2.0)
+		:i $z_priority$ = (%GLOBAL%$z_base$ + %i(17))
+	:i :s}
+	:i endfunction
+]
+
+Script KineticUI_Focus [
+	:i $obj_getid$
+	:i %GLOBAL%$ObjID$.$getsingletag$$root_id$
+	:i %GLOBAL%$ObjID$.$getsingletag$$label$
+	:i %GLOBAL%$ObjID$.$getsingletag$$desc$
+	:i %GLOBAL%$ObjID$.$getsingletag$$focus_scale$
+	:i %GLOBAL%$ObjID$.$getsingletag$$text_y$
+	:i %GLOBAL%$ObjID$.$getsingletag$$accent_rgba$
+	:i if %GLOBAL%$ObjID$.$getsingletag$$save_menu$
+		:i if (%GLOBAL%$save_menu$ > %i(0))
+			:i %GLOBAL%$ObjID$.$getsingletag$$item_idx$
+			:i $KineticUI_SaveSelection$$save_menu$ = %GLOBAL%$save_menu$$item_idx$ = %GLOBAL%$item_idx$
+		:i endif
+	:i endif
+	:i if $ScreenElementExists$$id$ = :s{%GLOBAL%$root_id$$child$ = $dossier_title$:s}
+		:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$root_id$$child$ = $dossier_title$:s}$text$ = %GLOBAL%$label$
+	:i endif
+	:i if $ScreenElementExists$$id$ = :s{%GLOBAL%$root_id$$child$ = $dossier_desc$:s}
+		:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$root_id$$child$ = $dossier_desc$:s}$text$ = %GLOBAL%$desc$
+	:i endif
+	:i if $ScreenElementExists$$id$ = :s{%GLOBAL%$root_id$$child$ = $dossier_bar$:s}
+		:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$root_id$$child$ = $dossier_bar$:s}$rgba$ = %GLOBAL%$accent_rgba$
+	:i endif
+	:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$ObjID$$child$ = $bg$:s}$alpha$ = %f(1.0)$time$ = %f(0.12)
+	:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$ObjID$$child$ = $bar$:s}$alpha$ = %f(1.0)$time$ = %f(0.10)
+	:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$ObjID$$child$ = $label$:s}$Pos$ = ((%vec2(26.0,0.0)) + (%vec2(0.0,1.0) * %GLOBAL%$text_y$))$internal_scale$ = %GLOBAL%$focus_scale$$rgba$ = :a{%i(255)%i(255)%i(255)%i(255):a}$time$ = %f(0.12)
+	:i endfunction
+]
+
+Script KineticUI_Unfocus [
+	:i $obj_getid$
+	:i %GLOBAL%$ObjID$.$getsingletag$$text_scale$
+	:i %GLOBAL%$ObjID$.$getsingletag$$text_y$
+	:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$ObjID$$child$ = $bg$:s}$alpha$ = %f(0.0)$time$ = %f(0.10)
+	:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$ObjID$$child$ = $bar$:s}$alpha$ = %f(0.0)$time$ = %f(0.10)
+	:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$ObjID$$child$ = $label$:s}$Pos$ = ((%vec2(16.0,0.0)) + (%vec2(0.0,1.0) * %GLOBAL%$text_y$))$internal_scale$ = %GLOBAL%$text_scale$$rgba$ = :a{%i(205)%i(210)%i(220)%i(165):a}$time$ = %f(0.10)
+	:i endfunction
+]
+
+Script KineticMainMenu_ChooseQuickplay [
+	:i $change$$kinetic_gm_is_career$ = %i(0)
+	:i $change$$ui_game_mode_camera$ = (~$ui_kinetic_mm_quickplay_camera$)
+	:i $main_menu_select_quickplay$$device_num$ = %GLOBAL%$device_num$
+	:i endfunction
+]
+
+Script KineticMainMenu_ChooseCareer [
+	:i $change$$kinetic_gm_is_career$ = %i(1)
+	:i $change$$ui_game_mode_camera$ = (~$ui_kinetic_mm_career_camera$)
+	:i $main_menu_select_career$$device_num$ = %GLOBAL%$device_num$
+	:i endfunction
+]
+
+Script KineticMainMenu_Build [
+	:i $printf$%s("[KineticUI] Building Main Menu v%v...")$v$ = (~$kinetic_ui_version$)
+	:i $change$${StructInt practice_enabled = 0}$
+	:i $[94446919]$
+	:i $[14e4f997]$
+	:i if $ScreenElementExists$$id$ = $winport_build_version_element$
+		:i $winport_build_version_element$.$se_setprops$$Pos$ = %vec2(48.0,672.0)$Scale$ = %vec2(0.46,0.46)$rgba$ = :a{%i(215)%i(220)%i(232)%i(220):a}
+	:i endif
+	:i if $ScreenElementExists$$id$ = $[870f1728]$
+		:i $[870f1728]$.$se_setprops$$Pos$ = %vec2(48.0,694.0)$Scale$ = %vec2(0.46,0.46)$rgba$ = :a{%i(244)%i(150)%i(168)%i(195):a}
+	:i endif
+	:i if $ScreenElementExists$$id$ = $[9cbb0591]$
+		:i $DestroyScreenElement$$id$ = $[9cbb0591]$
+	:i endif
+	:i if $ScreenElementExists$$id$ = $current_menu$
+		:i $DestroyScreenElement$$id$ = $current_menu$
+	:i endif
+	:i if $ScreenElementExists$$id$ = $MotdInterface$
+		:i $DestroyScreenElement$$id$ = $MotdInterface$
+	:i endif
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $root_window$
+		:i $id$ = $[9cbb0591]$
+		:i $type$ = $ContainerElement$
+		:i $Pos$ = %vec2(0.0,0.0)
+		:i $dims$ = %vec2(1280.0,720.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $pos_anchor$ = :a{$left$$top$:a}
+	:i :s}
+
+	:i $KineticUI_CreateChrome$:s{
+		:i $root_id$ = $[9cbb0591]$
+		:i $marker_id$ = $kinetic_mm_marker$
+		:i $default_title$ = %s("QUICKPLAY")
+		:i $default_desc$ = %s("Jump straight into your song library and play any track.")
+	:i :s}
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $[9cbb0591]$
+		:i $local_id$ = $logo$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(195.0,112.0)
+		:i $dims$ = %vec2(204.0,204.0)
+		:i $just$ = :a{$center$$center$:a}
+		:i $texture$ = $[8737b4ae]$
+		:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(255):a}
+		:i $rot_angle$ = %f(-2.0)
+		:i $z_priority$ = %i(10)
+	:i :s}
+	:i $logo_id$ = %GLOBAL%$id$
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$logo_id$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(102.0,102.0)
+		:i $dims$ = %vec2(214.0,214.0)
+		:i $just$ = :a{$center$$center$:a}
+		:i $texture$ = $[4eab6d78]$
+		:i $rgba$ = :a{%i(245)%i(158)%i(11)%i(55):a}
+		:i $Blend$ = $Add$
+		:i $z_priority$ = %i(9)
+	:i :s}
+
+	:i $status_label$ = %s("OFFLINE")
+	:i $status_dot_rgba$ = :a{%i(140)%i(145)%i(155)%i(210):a}
+	:i if ($NetSessionFunc$$func$ = $IsLoggedIn$)
+		:i $status_label$ = %s("ONLINE")
+		:i $status_dot_rgba$ = :a{%i(34)%i(197)%i(94)%i(255):a}
+	:i endif
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $[9cbb0591]$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(1100.0,38.0)
+		:i $dims$ = %vec2(132.0,30.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(48):a}
+		:i $z_priority$ = %i(9)
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $[9cbb0591]$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(1101.0,39.0)
+		:i $dims$ = %vec2(130.0,28.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(12)%i(12)%i(18)%i(232):a}
+		:i $z_priority$ = %i(10)
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $[9cbb0591]$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(1116.0,49.0)
+		:i $dims$ = %vec2(8.0,8.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = %GLOBAL%$status_dot_rgba$
+		:i $z_priority$ = %i(11)
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $[9cbb0591]$
+		:i $type$ = $TextElement$
+		:i $Pos$ = %vec2(1134.0,46.0)
+		:i $just$ = :a{$left$$center$:a}
+		:i $font$ = $[2e5a5f81]$
+		:i $text$ = %GLOBAL%$status_label$
+		:i $Scale$ = %f(0.40)
+		:i $rgba$ = :a{%i(230)%i(235)%i(245)%i(235):a}
+		:i $z_priority$ = %i(11)
+	:i :s}
+
+	:i $CreateScreenElement$:s{
+		:i $type$ = $scrollingmenu$
+		:i $parent$ = $[9cbb0591]$
+		:i $local_id$ = $mm_scroll$
+		:i $isvertical$ = $true$
+		:i $adjust_visibility$ = $true$
+		:i $center_selection$ = $false$
+		:i $top_selection$ = $false$
+		:i $Pos$ = %vec2(52.0,224.0)
+		:i $dims$ = %vec2(392.0,360.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $z_priority$ = %i(15)
+	:i :s}
+	:i $mm_scroll_id$ = %GLOBAL%$id$
+
+	:i $CreateScreenElement$:s{
+		:i $type$ = $vmenu$
+		:i $parent$ = %GLOBAL%$mm_scroll_id$
+		:i $id$ = $current_menu$
+		:i $dims$ = %vec2(392.0,360.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $internal_just$ = :a{$left$$top$:a}
+		:i $padding_scale$ = %f(1.0)
+		:i $z_priority$ = %i(15)
+		:i $event_handlers$ = :a{
+			:i :s{$pad_up$$[33cd0ff2]$$params$ = :s{$up$:s}:s}
+			:i :s{$pad_down$$[33cd0ff2]$$params$ = :s{$down$:s}:s}
+			:i :s{$pad_back$$main_menu_select_exit$:s}
+		:i :a}
+		:i $position_children$ = $true$
+	:i :s}
+
+	:i $KineticUI_AddItem$:s{
+		:i $root_id$ = $[9cbb0591]$
+		:i $save_menu$ = %i(1)
+		:i $item_idx$ = %i(0)
+		:i $row_h$ = %f(54.0)
+		:i $bg_h$ = %f(44.0)
+		:i $text_y$ = %f(25.0)
+		:i $text_scale$ = %f(0.68)
+		:i $focus_scale$ = %f(0.78)
+		:i $label$ = %s("QUICKPLAY")
+		:i $desc$ = %s("Solo, Co-op Band, and Local Versus sessions across your entire song library.")
+		:i $choose_script$ = $KineticMainMenu_ChooseQuickplay$
+	:i :s}
+	:i $KineticUI_AddItem$:s{
+		:i $root_id$ = $[9cbb0591]$
+		:i $save_menu$ = %i(1)
+		:i $item_idx$ = %i(1)
+		:i $row_h$ = %f(54.0)
+		:i $bg_h$ = %f(44.0)
+		:i $text_y$ = %f(25.0)
+		:i $text_scale$ = %f(0.68)
+		:i $focus_scale$ = %f(0.78)
+		:i $label$ = %s("CAREER")
+		:i $desc$ = %s("Play through venue gigs, unlock characters, and progress your band tour.")
+		:i $choose_script$ = $KineticMainMenu_ChooseCareer$
+	:i :s}
+	:i $KineticUI_AddItem$:s{
+		:i $root_id$ = $[9cbb0591]$
+		:i $save_menu$ = %i(1)
+		:i $item_idx$ = %i(2)
+		:i $row_h$ = %f(54.0)
+		:i $bg_h$ = %f(44.0)
+		:i $text_y$ = %f(25.0)
+		:i $text_scale$ = %f(0.68)
+		:i $focus_scale$ = %f(0.78)
+		:i $label$ = %s("PRACTICE")
+		:i $desc$ = %s("Enter Practice Studio to loop sections, slow tempos, or run guided tutorials.")
+		:i $choose_script$ = $main_menu_select_training$
+	:i :s}
+	:i $KineticUI_AddItem$:s{
+		:i $root_id$ = $[9cbb0591]$
+		:i $save_menu$ = %i(1)
+		:i $item_idx$ = %i(3)
+		:i $row_h$ = %f(54.0)
+		:i $bg_h$ = %f(44.0)
+		:i $text_y$ = %f(25.0)
+		:i $text_scale$ = %f(0.68)
+		:i $focus_scale$ = %f(0.78)
+		:i $label$ = %s("ONLINE")
+		:i $desc$ = %s("Sign in and play co-op or competitive matches with other rockers online.")
+		:i $choose_script$ = $main_menu_select_online$
+	:i :s}
+	:i $KineticUI_AddItem$:s{
+		:i $root_id$ = $[9cbb0591]$
+		:i $save_menu$ = %i(1)
+		:i $item_idx$ = %i(4)
+		:i $row_h$ = %f(54.0)
+		:i $bg_h$ = %f(44.0)
+		:i $text_y$ = %f(25.0)
+		:i $text_scale$ = %f(0.68)
+		:i $focus_scale$ = %f(0.78)
+		:i $label$ = %s("OPTIONS")
+		:i $desc$ = %s("Settings, Create-a-Rocker, Music Studio, mods, graphics, and lag calibration.")
+		:i $choose_script$ = $main_menu_select_options$
+	:i :s}
+	:i $KineticUI_AddItem$:s{
+		:i $root_id$ = $[9cbb0591]$
+		:i $save_menu$ = %i(1)
+		:i $item_idx$ = %i(5)
+		:i $row_h$ = %f(54.0)
+		:i $bg_h$ = %f(44.0)
+		:i $text_y$ = %f(25.0)
+		:i $text_scale$ = %f(0.68)
+		:i $focus_scale$ = %f(0.78)
+		:i $label$ = %s("EXIT")
+		:i $desc$ = %s("Close Guitar Hero World Tour: Definitive Edition and return to Windows.")
+		:i $choose_script$ = $main_menu_select_exit$
+	:i :s}
+
+	:i $KineticUI_PrepareFooter$
+	:i $add_user_control_helper$${
+		StructQBStringQs text = c18d5e76
+		StructQBKey button = green
+		StructInt z = 100
+		StructQBKey all_buttons
+	}$
+	:i $KineticUI_FinishFooter$
+	:i $mm_focus$ = (~$kinetic_last_mm_idx$)
+	:i if (%GLOBAL%$mm_focus$ < %i(0) OR %GLOBAL%$mm_focus$ > %i(5))
+		:i $mm_focus$ = %i(0)
+	:i endif
+	:i $LaunchEvent$$type$ = $focus$$target$ = $current_menu$$Data$ = :s{$child_index$ = %GLOBAL%$mm_focus$:s}
+	:i endfunction
+]
+
+Script KineticModeSelect_Build [
+	:i $printf$%s("[KineticUI] Building Mode Select...")
+	:i if $ScreenElementExists$$id$ = $[ff24eb3c]$
+		:i $DestroyScreenElement$$id$ = $[ff24eb3c]$
+	:i endif
+	:i if $ScreenElementExists$$id$ = $current_menu$
+		:i $DestroyScreenElement$$id$ = $current_menu$
+	:i endif
+
+	:i $hdr_title$ = %s("QUICKPLAY")
+	:i $sel_script$ = $game_mode_select_quickplay$
+	:i if (~$kinetic_gm_is_career$ = %i(1))
+		:i $hdr_title$ = %s("CAREER")
+		:i $sel_script$ = $game_mode_select_career$
+	:i endif
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $root_window$
+		:i $id$ = $[ff24eb3c]$
+		:i $type$ = $ContainerElement$
+		:i $Pos$ = %vec2(0.0,0.0)
+		:i $dims$ = %vec2(1280.0,720.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $pos_anchor$ = :a{$left$$top$:a}
+	:i :s}
+
+	:i $KineticUI_CreateChrome$:s{
+		:i $root_id$ = $[ff24eb3c]$
+		:i $marker_id$ = $kinetic_gm_marker$
+		:i $default_title$ = %s("SOLO")
+		:i $default_desc$ = %s("Single player session. Pick your instrument and jump straight into the setlist.")
+	:i :s}
+	:i $KineticUI_CreateSubHeader$$root_id$ = $[ff24eb3c]$$title$ = %GLOBAL%$hdr_title$
+
+	:i $CreateScreenElement$:s{
+		:i $type$ = $vmenu$
+		:i $parent$ = $[ff24eb3c]$
+		:i $id$ = $current_menu$
+		:i $Pos$ = %vec2(52.0,224.0)
+		:i $dims$ = %vec2(400.0,280.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $internal_just$ = :a{$left$$top$:a}
+		:i $padding_scale$ = %f(1.0)
+		:i $z_priority$ = %i(15)
+		:i $event_handlers$ = :a{
+			:i :s{$pad_up$$[33cd0ff2]$$params$ = :s{$up$:s}:s}
+			:i :s{$pad_down$$[33cd0ff2]$$params$ = :s{$down$:s}:s}
+			:i :s{$pad_back$$generic_event_back$:s}
+		:i :a}
+		:i $position_children$ = $true$
+	:i :s}
+
+	:i $KineticUI_AddItem$:s{
+		:i $root_id$ = $[ff24eb3c]$
+		:i $save_menu$ = %i(2)
+		:i $item_idx$ = %i(0)
+		:i $label$ = %s("SOLO")
+		:i $desc$ = %s("Single player session. Pick your instrument and jump straight into the setlist.")
+		:i $choose_script$ = %GLOBAL%$sel_script$
+	:i :s}
+	:i $KineticUI_AddItem$:s{
+		:i $root_id$ = $[ff24eb3c]$
+		:i $save_menu$ = %i(2)
+		:i $item_idx$ = %i(1)
+		:i $label$ = %s("CO-OP BAND")
+		:i $desc$ = %s("Play together locally as a 2 to 4 player band.")
+		:i $choose_script$ = %GLOBAL%$sel_script$
+		:i $choose_params$ = :s{$band$:s}
+	:i :s}
+	:i $gm_max$ = %i(1)
+	:i if (~$kinetic_gm_is_career$ = %i(0))
+		:i $KineticUI_AddItem$:s{
+			:i $root_id$ = $[ff24eb3c]$
+			:i $save_menu$ = %i(2)
+			:i $item_idx$ = %i(2)
+			:i $label$ = %s("LOCAL VERSUS")
+			:i $desc$ = %s("Local head-to-head Face-Off, Pro Face-Off, and Battle modes.")
+			:i $choose_script$ = $main_menu_select_multiplayer$
+		:i :s}
+		:i $gm_max$ = %i(2)
+	:i endif
+
+	:i $KineticUI_PrepareFooter$
+	:i $add_user_control_helper$${
+		StructQBStringQs text = c18d5e76
+		StructQBKey button = green
+		StructInt z = 100
+		StructQBKey all_buttons
+	}$
+	:i $add_user_control_helper$${
+		StructQBStringQs text = af4d5dd2
+		StructQBKey button = red
+		StructInt z = 100
+		StructQBKey all_buttons
+	}$
+	:i $KineticUI_FinishFooter$
+	:i $gm_focus$ = (~$kinetic_last_gm_idx$)
+	:i if (%GLOBAL%$gm_focus$ < %i(0) OR %GLOBAL%$gm_focus$ > %GLOBAL%$gm_max$)
+		:i $gm_focus$ = %i(0)
+	:i endif
+	:i $LaunchEvent$$type$ = $focus$$target$ = $current_menu$$Data$ = :s{$child_index$ = %GLOBAL%$gm_focus$:s}
+	:i endfunction
+]
+
+Script KineticDifficulty_Build [
+	:i $printf$%s("[KineticUI] Building Difficulty Select...")
+	:i $diff_z$ = %i(600)
+	:i $diff_choose$ = $selected_difficulty$
+	:i $diff_back$ = $ui_select_difficulty_back_setlist$
+	:i $difficulty$ = $medium$
+	:i $GetArraySize$~$default_difficulty$
+	:i if (%GLOBAL%$array_size$ > %i(0))
+		:i if (~$primary_controller$ >= %i(0))
+			:i if (~$primary_controller$ < %GLOBAL%$array_size$)
+				:i $difficulty$ = (~$default_difficulty$:a{~$primary_controller$:a})
+			:i endif
+		:i endif
+	:i endif
+	:i if $ScreenElementExists$$id$ = $[c5197c46]$
+		:i $diff_z$ = %i(109000)
+		:i $diff_choose$ = $[25e6f5e2]$
+		:i $diff_back$ = $[b2a0795c]$
+		:i $getplayerinfo$%i(1)$difficulty$
+	:i endif
+	:i $focus_idx$ = %i(1)
+	:i switch (%GLOBAL%$difficulty$)
+		:i case $easy_rhythm$
+			:i $focus_idx$ = %i(0)
+			:i endcase
+		case $easy$
+			:i $focus_idx$ = %i(1)
+			:i endcase
+		case $medium$
+			:i $focus_idx$ = %i(2)
+			:i endcase
+		case $hard$
+			:i $focus_idx$ = %i(3)
+			:i endcase
+		case $expert$
+			:i $focus_idx$ = %i(4)
+			:i endcase
+	:i end_switch
+
+	:i if $ScreenElementExists$$id$ = $DifficultyInterface$
+		:i $DestroyScreenElement$$id$ = $DifficultyInterface$
+	:i endif
+	:i if $ScreenElementExists$$id$ = $current_menu$
+		:i $DestroyScreenElement$$id$ = $current_menu$
+	:i endif
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $root_window$
+		:i $id$ = $DifficultyInterface$
+		:i $type$ = $ContainerElement$
+		:i $Pos$ = %vec2(0.0,0.0)
+		:i $dims$ = %vec2(1280.0,720.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $pos_anchor$ = :a{$left$$top$:a}
+		:i $z_priority$ = %GLOBAL%$diff_z$
+		:i $exclusive_device$ = (~$primary_controller$)
+	:i :s}
+
+	:i $KineticUI_CreateChrome$:s{
+		:i $root_id$ = $DifficultyInterface$
+		:i $marker_id$ = $kinetic_diff_marker$
+		:i $z_base$ = %GLOBAL%$diff_z$
+		:i $default_title$ = %s("EXPERT")
+		:i $default_desc$ = %s("Every note charted, full speed, and maximum scoring potential.")
+	:i :s}
+	:i $KineticUI_CreateSubHeader$$root_id$ = $DifficultyInterface$$title$ = %s("DIFFICULTY")$z_base$ = %GLOBAL%$diff_z$
+
+	:i $CreateScreenElement$:s{
+		:i $type$ = $vmenu$
+		:i $parent$ = $DifficultyInterface$
+		:i $id$ = $current_menu$
+		:i $Pos$ = %vec2(52.0,224.0)
+		:i $dims$ = %vec2(400.0,320.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $internal_just$ = :a{$left$$top$:a}
+		:i $padding_scale$ = %f(1.0)
+		:i $z_priority$ = (%GLOBAL%$diff_z$ + %i(15))
+		:i $event_handlers$ = :a{
+			:i :s{$pad_up$$[33cd0ff2]$$params$ = :s{$up$:s}:s}
+			:i :s{$pad_down$$[33cd0ff2]$$params$ = :s{$down$:s}:s}
+			:i :s{$pad_back$%GLOBAL%$diff_back$:s}
+		:i :a}
+		:i $position_children$ = $true$
+	:i :s}
+
+	:i $KineticUI_AddItem$:s{
+		:i $root_id$ = $DifficultyInterface$
+		:i $z_base$ = %GLOBAL%$diff_z$
+		:i $label$ = %s("BEGINNER")
+		:i $desc$ = %s("Open-strum rhythm mode. Strum on the beat with no fret buttons required.")
+		:i $choose_script$ = %GLOBAL%$diff_choose$
+		:i $choose_params$ = :s{$diff$ = $easy_rhythm$$can_change_level$ = %i(1):s}
+		:i $accent_rgba$ = :a{%i(148)%i(163)%i(184)%i(255):a}
+		:i $bg_rgba$ = :a{%i(100)%i(116)%i(139)%i(72):a}
+	:i :s}
+	:i $KineticUI_AddItem$:s{
+		:i $root_id$ = $DifficultyInterface$
+		:i $z_base$ = %GLOBAL%$diff_z$
+		:i $label$ = %s("EASY")
+		:i $desc$ = %s("Three frets (Green, Red, Yellow) at a relaxed pace for warming up.")
+		:i $choose_script$ = %GLOBAL%$diff_choose$
+		:i $choose_params$ = :s{$diff$ = $easy$$can_change_level$ = %i(1):s}
+		:i $accent_rgba$ = :a{%i(34)%i(197)%i(94)%i(255):a}
+		:i $bg_rgba$ = :a{%i(22)%i(163)%i(74)%i(72):a}
+	:i :s}
+	:i $KineticUI_AddItem$:s{
+		:i $root_id$ = $DifficultyInterface$
+		:i $z_base$ = %GLOBAL%$diff_z$
+		:i $label$ = %s("MEDIUM")
+		:i $desc$ = %s("Adds the Blue fret with fuller chord shapes and steady note density.")
+		:i $choose_script$ = %GLOBAL%$diff_choose$
+		:i $choose_params$ = :s{$diff$ = $medium$$can_change_level$ = %i(1):s}
+		:i $accent_rgba$ = :a{%i(234)%i(179)%i(8)%i(255):a}
+		:i $bg_rgba$ = :a{%i(202)%i(138)%i(4)%i(72):a}
+	:i :s}
+	:i $KineticUI_AddItem$:s{
+		:i $root_id$ = $DifficultyInterface$
+		:i $z_base$ = %GLOBAL%$diff_z$
+		:i $label$ = %s("HARD")
+		:i $desc$ = %s("Introduces the Orange fret, hand shifts, and faster solo runs.")
+		:i $choose_script$ = %GLOBAL%$diff_choose$
+		:i $choose_params$ = :s{$diff$ = $hard$$can_change_level$ = %i(1):s}
+		:i $accent_rgba$ = :a{%i(59)%i(130)%i(246)%i(255):a}
+		:i $bg_rgba$ = :a{%i(37)%i(99)%i(235)%i(72):a}
+	:i :s}
+	:i $KineticUI_AddItem$:s{
+		:i $root_id$ = $DifficultyInterface$
+		:i $z_base$ = %GLOBAL%$diff_z$
+		:i $label$ = %s("EXPERT")
+		:i $desc$ = %s("Every note charted, full speed, and maximum scoring potential.")
+		:i $choose_script$ = %GLOBAL%$diff_choose$
+		:i $choose_params$ = :s{$diff$ = $expert$$can_change_level$ = %i(1):s}
+		:i $accent_rgba$ = :a{%i(244)%i(63)%i(94)%i(255):a}
+		:i $bg_rgba$ = :a{%i(225)%i(29)%i(72)%i(80):a}
+	:i :s}
+
+	:i $KineticUI_PrepareFooter$
+	:i $add_user_control_helper$${
+		StructQBStringQs text = c18d5e76
+		StructQBKey button = green
+		StructInt z = 120000
+		StructQBKey all_buttons
+	}$
+	:i $add_user_control_helper$${
+		StructQBStringQs text = af4d5dd2
+		StructQBKey button = red
+		StructInt z = 120000
+		StructQBKey all_buttons
+	}$
+	:i $KineticUI_FinishFooter$
+	:i $LaunchEvent$$type$ = $focus$$target$ = $current_menu$$Data$ = :s{$child_index$ = %GLOBAL%$focus_idx$:s}
+	:i endfunction
+]
+
+Script KineticOptions_ChooseState [
+	:i $generic_event_choose$$state$ = %GLOBAL%$state$
+	:i endfunction
+]
+
+Script KineticOptions_BindControllers [
+	:i if NOT $[ec8fbb80]$
+		:i if (%GLOBAL%$reason$ = $[327a10c1]$)
+			:i $text$ = %s("You are not using a keyboard.\n\nThe Bind Controllers menu can only be accessed using a keyboard.")
+		:i elseif (%GLOBAL%$reason$ = $[19eb92b7]$)
+			:i $text$ = %s("You have the Input Hack functionality disabled.\n\nEnable Use Input Hack in the launcher or set DisableInputHack=0 in GHWTDE.ini.")
+		:i else
+			:i $text$ = %s("Something went wrong.")
+		:i endif
+		:i $generic_event_choose$$state$ = $[bf52f604]$$Data$ = :s{$text$ = %GLOBAL%$text$$is_popup$:s}
+		:i return
+	:i endif
+	:i $generic_event_choose$$state$ = $[d1320a11]$
+	:i endfunction
+]
+
+Script KineticOptions_Build [
+	:i $printf$%s("[KineticUI] Building Options Menu...")
+	:i $[a5a99d02]$
+	:i $[6728902a]$
+	:i $[84bfd685]$
+	:i $[35daf12e]$
+	:i if $ScreenElementExists$$id$ = $[142eb7d9]$
+		:i $DestroyScreenElement$$id$ = $[142eb7d9]$
+	:i endif
+	:i if $ScreenElementExists$$id$ = $current_menu$
+		:i $DestroyScreenElement$$id$ = $current_menu$
+	:i endif
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $root_window$
+		:i $id$ = $[142eb7d9]$
+		:i $type$ = $ContainerElement$
+		:i $Pos$ = %vec2(0.0,0.0)
+		:i $dims$ = %vec2(1280.0,720.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $pos_anchor$ = :a{$left$$top$:a}
+	:i :s}
+
+	:i $KineticUI_CreateChrome$:s{
+		:i $root_id$ = $[142eb7d9]$
+		:i $marker_id$ = $kinetic_opt_marker$
+		:i $default_title$ = %s("GAME SETTINGS")
+		:i $default_desc$ = %s("Adjust audio volume, HUD theme, gameplay modifiers, and general settings.")
+	:i :s}
+	:i $KineticUI_CreateSubHeader$$root_id$ = $[142eb7d9]$$title$ = %s("OPTIONS")
+
+	:i $CreateScreenElement$:s{
+		:i $type$ = $scrollingmenu$
+		:i $parent$ = $[142eb7d9]$
+		:i $local_id$ = $opt_scroll$
+		:i $isvertical$ = $true$
+		:i $adjust_visibility$ = $true$
+		:i $center_selection$ = $false$
+		:i $top_selection$ = $false$
+		:i $Pos$ = %vec2(52.0,190.0)
+		:i $dims$ = %vec2(390.0,382.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $z_priority$ = %i(15)
+	:i :s}
+	:i $opt_scroll_id$ = %GLOBAL%$id$
+
+	:i $CreateScreenElement$:s{
+		:i $type$ = $vmenu$
+		:i $parent$ = %GLOBAL%$opt_scroll_id$
+		:i $id$ = $current_menu$
+		:i $dims$ = %vec2(390.0,382.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $internal_just$ = :a{$left$$top$:a}
+		:i $padding_scale$ = %f(1.0)
+		:i $event_handlers$ = :a{
+			:i :s{$pad_up$$[33cd0ff2]$$params$ = :s{$up$:s}:s}
+			:i :s{$pad_down$$[33cd0ff2]$$params$ = :s{$down$:s}:s}
+			:i :s{$pad_back$$generic_event_back$:s}
+		:i :a}
+		:i $position_children$ = $true$
+	:i :s}
+
+	:i $opt_style$ = :s{$root_id$ = $[142eb7d9]$$save_menu$ = %i(3)$row_h$ = %f(48.0)$bg_h$ = %f(40.0)$bg_w$ = %f(350.0)$text_w$ = %f(302.0)$text_scale$ = %f(0.52)$focus_scale$ = %f(0.58)$text_y$ = %f(24.0):s}
+	:i $opt_idx$ = %i(0)
+
+	:i $KineticUI_AddItem$:s{
+		:i %GLOBAL%$opt_style$
+		:i $item_idx$ = %GLOBAL%$opt_idx$
+		:i $label$ = %s("GAME SETTINGS")
+		:i $desc$ = %s("Adjust audio volume, HUD theme, gameplay modifiers, and general settings.")
+		:i $choose_script$ = $KineticOptions_ChooseState$
+		:i $choose_params$ = :s{$state$ = $UIstate_options_settings$:s}
+	:i :s}
+	:i $opt_idx$ = (%GLOBAL%$opt_idx$ + %i(1))
+	:i $KineticUI_AddItem$:s{
+		:i %GLOBAL%$opt_style$
+		:i $item_idx$ = %GLOBAL%$opt_idx$
+		:i $label$ = %s("GRAPHICS")
+		:i $desc$ = %s("Resolution, interface appearance, venue lighting, and visual toggles.")
+		:i $choose_script$ = $KineticOptions_ChooseState$
+		:i $choose_params$ = :s{$state$ = $[51ac2642]$:s}
+	:i :s}
+	:i $opt_idx$ = (%GLOBAL%$opt_idx$ + %i(1))
+	:i $KineticUI_AddItem$:s{
+		:i %GLOBAL%$opt_style$
+		:i $item_idx$ = %GLOBAL%$opt_idx$
+		:i $label$ = %s("CALIBRATE LAG")
+		:i $desc$ = %s("Tune audio and video sync offsets for your display and speakers.")
+		:i $choose_script$ = $KineticOptions_ChooseState$
+		:i $choose_params$ = :s{$state$ = $uistate_options_calibrate_lag$:s}
+	:i :s}
+	:i $opt_idx$ = (%GLOBAL%$opt_idx$ + %i(1))
+	:i $KineticUI_AddItem$:s{
+		:i %GLOBAL%$opt_style$
+		:i $item_idx$ = %GLOBAL%$opt_idx$
+		:i $label$ = %s("INSTALLED MODS")
+		:i $desc$ = %s("Browse active songs, venues, characters, HUDs, and script mods.")
+		:i $choose_script$ = $KineticOptions_ChooseState$
+		:i $choose_params$ = :s{$state$ = $[c834afa4]$:s}
+	:i :s}
+	:i $opt_idx$ = (%GLOBAL%$opt_idx$ + %i(1))
+	:i $KineticUI_AddItem$:s{
+		:i %GLOBAL%$opt_style$
+		:i $item_idx$ = %GLOBAL%$opt_idx$
+		:i $label$ = %s("GHWT:DE MENU")
+		:i $desc$ = %s("Definitive Edition extras, debug settings, and custom toggles.")
+		:i $choose_script$ = $KineticOptions_ChooseState$
+		:i $choose_params$ = :s{$state$ = $[7f1a9a6b]$:s}
+	:i :s}
+	:i $opt_idx$ = (%GLOBAL%$opt_idx$ + %i(1))
+	:i $KineticUI_AddItem$:s{
+		:i %GLOBAL%$opt_style$
+		:i $item_idx$ = %GLOBAL%$opt_idx$
+		:i $label$ = %s("BIND CONTROLLERS")
+		:i $desc$ = %s("Configure SDL controller bindings (requires keyboard navigation).")
+		:i $choose_script$ = $KineticOptions_BindControllers$
+	:i :s}
+	:i $opt_idx$ = (%GLOBAL%$opt_idx$ + %i(1))
+	:i $KineticUI_AddItem$:s{
+		:i %GLOBAL%$opt_style$
+		:i $item_idx$ = %GLOBAL%$opt_idx$
+		:i $label$ = %s("BIND KEYBOARD")
+		:i $desc$ = %s("Remap keyboard frets, strum keys, star power, and whammy.")
+		:i $choose_script$ = $KineticOptions_ChooseState$
+		:i $choose_params$ = :s{$state$ = $[f6675d6e]$:s}
+	:i :s}
+	:i $opt_idx$ = (%GLOBAL%$opt_idx$ + %i(1))
+	:i $KineticUI_AddItem$:s{
+		:i %GLOBAL%$opt_style$
+		:i $item_idx$ = %GLOBAL%$opt_idx$
+		:i $label$ = %s("ONLINE ACCOUNT")
+		:i $desc$ = %s("Manage Demonware login credentials and auto-login preferences.")
+		:i $choose_script$ = $KineticOptions_ChooseState$
+		:i $choose_params$ = :s{$state$ = $UIstate_winport_account_submenu$:s}
+	:i :s}
+	:i $opt_idx$ = (%GLOBAL%$opt_idx$ + %i(1))
+	:i $KineticUI_AddItem$:s{
+		:i %GLOBAL%$opt_style$
+		:i $item_idx$ = %GLOBAL%$opt_idx$
+		:i $label$ = %s("CHEATS")
+		:i $desc$ = %s("Toggle Hyperspeed, Performance Mode, Auto-Kick, and unlockable cheats.")
+		:i $choose_script$ = $KineticOptions_ChooseState$
+		:i $choose_params$ = :s{$state$ = $UIstate_options_cheats$:s}
+	:i :s}
+	:i $opt_idx$ = (%GLOBAL%$opt_idx$ + %i(1))
+	:i if $current_band_has_band_name$
+		:i $KineticUI_AddItem$:s{
+			:i %GLOBAL%$opt_style$
+			:i $item_idx$ = %GLOBAL%$opt_idx$
+			:i $label$ = %s("CHOOSE BAND")
+			:i $desc$ = %s("Switch your active band profile and saved career progress.")
+			:i $choose_script$ = $menu_choose_band_make_selection$
+			:i $choose_params$ = :s{$from_options$ = %i(1)$event_params$ = :s{$event$ = $menu_back$:s}:s}
+		:i :s}
+		:i $opt_idx$ = (%GLOBAL%$opt_idx$ + %i(1))
+	:i endif
+	:i $KineticUI_AddItem$:s{
+		:i %GLOBAL%$opt_style$
+		:i $item_idx$ = %GLOBAL%$opt_idx$
+		:i $label$ = %s("CREATE-A-ROCKER")
+		:i $desc$ = %s("Customize your rocker appearance, outfits, instruments, and stage gear.")
+		:i $choose_script$ = $main_menu_select_cas$
+	:i :s}
+	:i $opt_idx$ = (%GLOBAL%$opt_idx$ + %i(1))
+	:i $KineticUI_AddItem$:s{
+		:i %GLOBAL%$opt_style$
+		:i $item_idx$ = %GLOBAL%$opt_idx$
+		:i $label$ = %s("MUSIC STUDIO")
+		:i $desc$ = %s("Compose, record, and jam on your own custom tracks in GH Studio.")
+		:i $choose_script$ = $main_menu_select_jam$
+	:i :s}
+	:i $opt_idx$ = (%GLOBAL%$opt_idx$ + %i(1))
+	:i $KineticUI_AddItem$:s{
+		:i %GLOBAL%$opt_style$
+		:i $item_idx$ = %GLOBAL%$opt_idx$
+		:i $label$ = %s("SAVE / LOAD")
+		:i $desc$ = %s("Save, load, or manage your player profile data.")
+		:i $choose_script$ = $KineticOptions_ChooseState$
+		:i $choose_params$ = :s{$state$ = $uistate_options_data$:s}
+	:i :s}
+	:i $opt_idx$ = (%GLOBAL%$opt_idx$ + %i(1))
+	:i $KineticUI_AddItem$:s{
+		:i %GLOBAL%$opt_style$
+		:i $item_idx$ = %GLOBAL%$opt_idx$
+		:i $label$ = %s("TOP ROCKERS")
+		:i $desc$ = %s("View your personal high-score records per song and instrument.")
+		:i $choose_script$ = $KineticOptions_ChooseState$
+		:i $choose_params$ = :s{$state$ = $UIstate_top_rockers_mode$:s}
+	:i :s}
+	:i $opt_idx$ = (%GLOBAL%$opt_idx$ + %i(1))
+	:i $KineticUI_AddItem$:s{
+		:i %GLOBAL%$opt_style$
+		:i $item_idx$ = %GLOBAL%$opt_idx$
+		:i $label$ = %s("CALIBRATE WHAMMY")
+		:i $desc$ = %s("Recalibrate your guitar controller whammy bar range.")
+		:i $choose_script$ = $KineticOptions_ChooseState$
+		:i $choose_params$ = :s{$state$ = $UIstate_options_controller_whammy$:s}
+	:i :s}
+	:i $opt_idx$ = (%GLOBAL%$opt_idx$ + %i(1))
+	:i $KineticUI_AddItem$:s{
+		:i %GLOBAL%$opt_style$
+		:i $item_idx$ = %GLOBAL%$opt_idx$
+		:i $label$ = %s("BONUS VIDEOS")
+		:i $desc$ = %s("Watch behind-the-scenes and unlocked tour videos.")
+		:i $choose_script$ = $KineticOptions_ChooseState$
+		:i $choose_params$ = :s{$state$ = $uistate_bonus_videos$:s}
+	:i :s}
+	:i $opt_idx$ = (%GLOBAL%$opt_idx$ + %i(1))
+	:i if $GlobalExists$$name$ = $KS_Options_Extensions$$type$ = $array$
+		:i $GetArraySize$~$KS_Options_Extensions$
+		:i if (%GLOBAL%$array_size$ > %i(0))
+			:i $ext_i$ = %i(0)
+			:i while
+			:i $ext_item$ = (~$KS_Options_Extensions$:a{%GLOBAL%$ext_i$:a})
+			:i $KineticUI_AddItem$:s{
+				:i %GLOBAL%$opt_style$
+				:i $item_idx$ = %GLOBAL%$opt_idx$
+				:i $label$ = (%GLOBAL%$ext_item$->$label$)
+				:i $desc$ = (%GLOBAL%$ext_item$->$desc$)
+				:i $choose_script$ = (%GLOBAL%$ext_item$->$choose_script$)
+				:i $choose_params$ = :s{:s}
+			:i :s}
+			:i $opt_idx$ = (%GLOBAL%$opt_idx$ + %i(1))
+			:i $ext_i$ = (%GLOBAL%$ext_i$ + %i(1))
+			:i loop_to %GLOBAL%$array_size$
+		:i endif
+	:i endif
+
+	:i $KineticUI_PrepareFooter$
+	:i $add_user_control_helper$${
+		StructQBStringQs text = c18d5e76
+		StructQBKey button = green
+		StructInt z = 100
+		StructQBKey all_buttons
+	}$
+	:i $add_user_control_helper$${
+		StructQBStringQs text = af4d5dd2
+		StructQBKey button = red
+		StructInt z = 100
+		StructQBKey all_buttons
+	}$
+	:i $KineticUI_FinishFooter$
+	:i $opt_focus$ = (~$kinetic_last_opt_idx$)
+	:i if (%GLOBAL%$opt_focus$ < %i(0) OR %GLOBAL%$opt_focus$ >= %GLOBAL%$opt_idx$)
+		:i $opt_focus$ = %i(0)
+	:i endif
+	:i $LaunchEvent$$type$ = $focus$$target$ = $current_menu$$Data$ = :s{$child_index$ = %GLOBAL%$opt_focus$:s}
+	:i endfunction
+]
+
+Script menu_select_practice_back [
+	:i $KineticPractice_Back$
+	:i endfunction
+]
+
+Script KineticPractice_Back [
+	:i $printf$%s("[KineticUI] KineticPractice_Back: safe zone teardown...")
+	:i if $ScreenElementExists$$id$ = $current_menu$
+		:i $current_menu$.$se_setprops$${StructQBKey block_events}$
+		:i $LaunchEvent$${
+			StructQBKey type = unfocus
+			StructQBKey target = current_menu
+		}$
+	:i endif
+	:i $stoprendering$
+	:i $change$${StructInt practice_enabled = 0}$
+	:i $change$${StructInt current_num_players = 1}$
+	:i $GameMode_UpdateNumPlayers$${StructInt num_players = 1}$
+	:i $LightShow_Shutdown$
+	:i $destroy_crowd_models$
+	:i $destroy_band$
+	:i $destroy_bandname_viewport$
+	:i $destroy_bg_viewport$
+	:i $wait$${
+		StructInt 2
+		StructQBKey gameframes
+	}$
+	:i $SetPakManCurrentBlock$${
+		StructQBKey map = zones
+		StructQBKey pak = None
+		StructInt block_scripts = 1
+	}$
+	:i $wait$${
+		StructInt 2
+		StructQBKey gameframes
+	}$
+	:i $frontend_load_soundcheck$${StructInt async = 0}$
+	:i $setup_bg_viewport$
+	:i $startrendering$
+	:i $generic_event_back$${StructQBKey state = uistate_mainmenu}$
+	:i endfunction
+]
+
+Script KineticPractice_Build [
+	:i $printf$%s("[KineticUI] Building Practice Mode Select...")
+	:i if $ScreenElementExists$$id$ = $generic_menu$
+		:i $DestroyScreenElement$$id$ = $generic_menu$
+	:i endif
+	:i if $ScreenElementExists$$id$ = $current_menu$
+		:i $DestroyScreenElement$$id$ = $current_menu$
+	:i endif
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $root_window$
+		:i $id$ = $generic_menu$
+		:i $type$ = $ContainerElement$
+		:i $Pos$ = %vec2(0.0,0.0)
+		:i $dims$ = %vec2(1280.0,720.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $pos_anchor$ = :a{$left$$top$:a}
+	:i :s}
+	:i $AssignAlias$${
+		StructQBKey id = generic_menu
+		StructQBKey alias = generic_menu_anchor
+	}$
+
+	:i $KineticUI_CreateChrome$:s{
+		:i $root_id$ = $generic_menu$
+		:i $marker_id$ = $kinetic_prac_marker$
+		:i $default_title$ = %s("PRACTICE")
+		:i $default_desc$ = %s("Pick any song, isolate tough sections, and slow down the tempo.")
+	:i :s}
+	:i $KineticUI_CreateSubHeader$$root_id$ = $generic_menu$$title$ = %s("TRAINING")
+
+	:i $CreateScreenElement$:s{
+		:i $type$ = $vmenu$
+		:i $parent$ = $generic_menu$
+		:i $id$ = $current_menu$
+		:i $Pos$ = %vec2(52.0,224.0)
+		:i $dims$ = %vec2(400.0,220.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $internal_just$ = :a{$left$$top$:a}
+		:i $padding_scale$ = %f(1.0)
+		:i $z_priority$ = %i(15)
+		:i $event_handlers$ = :a{
+			:i :s{$pad_up$$[33cd0ff2]$$params$ = :s{$up$:s}:s}
+			:i :s{$pad_down$$[33cd0ff2]$$params$ = :s{$down$:s}:s}
+			:i :s{$pad_back$$KineticPractice_Back$:s}
+		:i :a}
+		:i $position_children$ = $true$
+	:i :s}
+
+	:i $KineticUI_AddItem$:s{
+		:i $root_id$ = $generic_menu$
+		:i $save_menu$ = %i(4)
+		:i $item_idx$ = %i(0)
+		:i $label$ = %s("PRACTICE")
+		:i $desc$ = %s("Pick any song, isolate tough sections, and slow down the tempo.")
+		:i $choose_script$ = $ui_select_practice_mode_choose$
+		:i $choose_params$ = :s{$practice$:s}
+	:i :s}
+	:i $KineticUI_AddItem$:s{
+		:i $root_id$ = $generic_menu$
+		:i $save_menu$ = %i(4)
+		:i $item_idx$ = %i(1)
+		:i $label$ = %s("TUTORIALS")
+		:i $desc$ = %s("Interactive guided lessons for guitar, bass, drums, and vocals.")
+		:i $choose_script$ = $ui_select_practice_mode_choose$
+	:i :s}
+
+	:i $KineticUI_PrepareFooter$
+	:i $add_user_control_helper$${
+		StructQBStringQs text = c18d5e76
+		StructQBKey button = green
+		StructInt z = 100
+		StructQBKey all_buttons
+	}$
+	:i $add_user_control_helper$${
+		StructQBStringQs text = af4d5dd2
+		StructQBKey button = red
+		StructInt z = 100
+		StructQBKey all_buttons
+	}$
+	:i $KineticUI_FinishFooter$
+	:i $prac_focus$ = (~$kinetic_last_prac_idx$)
+	:i if (%GLOBAL%$prac_focus$ < %i(0) OR %GLOBAL%$prac_focus$ > %i(1))
+		:i $prac_focus$ = %i(0)
+	:i endif
+	:i $LaunchEvent$$type$ = $focus$$target$ = $current_menu$$Data$ = :s{$child_index$ = %GLOBAL%$prac_focus$:s}
+	:i endfunction
+]
+
+Script KineticSetlist_ShowCurtain [
+	:i if $ScreenElementExists$$id$ = $kinetic_sl_curtain$
+		:i return
+	:i endif
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $root_window$
+		:i $id$ = $kinetic_sl_curtain$
+		:i $type$ = $ContainerElement$
+		:i $Pos$ = %vec2(0.0,0.0)
+		:i $dims$ = %vec2(1280.0,720.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $z_priority$ = %i(50000)
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_sl_curtain$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(0.0,0.0)
+		:i $dims$ = %vec2(1280.0,720.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(8)%i(8)%i(12)%i(248):a}
+		:i $z_priority$ = %i(50001)
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_sl_curtain$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(726.0,-60.0)
+		:i $dims$ = %vec2(4.0,880.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(244)%i(63)%i(94)%i(238):a}
+		:i $rot_angle$ = %f(6.0)
+		:i $z_priority$ = %i(50002)
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_sl_curtain$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(736.0,-60.0)
+		:i $dims$ = %vec2(2.0,880.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(245)%i(158)%i(11)%i(175):a}
+		:i $rot_angle$ = %f(6.0)
+		:i $z_priority$ = %i(50002)
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_sl_curtain$
+		:i $type$ = $TextElement$
+		:i $Pos$ = %vec2(640.0,360.0)
+		:i $just$ = :a{$center$$center$:a}
+		:i $font$ = $fontgrid_title_a1$
+		:i $text$ = %s("LOADING SETLIST...")
+		:i $Scale$ = %f(0.68)
+		:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(220):a}
+		:i $z_priority$ = %i(50003)
+	:i :s}
+	:i endfunction
+]
+
+Script KineticSetlist_DoNextPack [
+	:i $wait$%i(1)$gameframe$
+	:i $KillSpawnedScript$$name$ = $KineticSetlist_HeaderMarquee$
+	:i $KillSpawnedScript$$name$ = $KineticSetlist_MarqueeLoop$
+	:i if $ScreenElementExists$$id$ = $kinetic_setlist_vmenu$
+		:i $LaunchEvent$$type$ = $unfocus$$target$ = $kinetic_setlist_vmenu$
+		:i $kinetic_setlist_vmenu$.$se_setprops$$block_events$$not_focusable$
+	:i endif
+	:i $[dc6e517b]$$for_custom_setlist$ = %i(0)
+	:i endfunction
+]
+
+Script KineticSetlist_DoPrevPack [
+	:i $wait$%i(1)$gameframe$
+	:i $KillSpawnedScript$$name$ = $KineticSetlist_HeaderMarquee$
+	:i $KillSpawnedScript$$name$ = $KineticSetlist_MarqueeLoop$
+	:i if $ScreenElementExists$$id$ = $kinetic_setlist_vmenu$
+		:i $LaunchEvent$$type$ = $unfocus$$target$ = $kinetic_setlist_vmenu$
+		:i $kinetic_setlist_vmenu$.$se_setprops$$block_events$$not_focusable$
+	:i endif
+	:i $[9f0989ae]$$for_custom_setlist$ = %i(0)
+	:i endfunction
+]
+
+Script KineticSetlist_NextPack [
+	:i if $ScriptIsRunning$$ui_create_setlist_spawned$
+		:i return
+	:i endif
+	:i if $ScriptIsRunning$$KineticSetlist_DoNextPack$
+		:i return
+	:i endif
+	:i if $ScriptIsRunning$$KineticSetlist_DoPrevPack$
+		:i return
+	:i endif
+	:i if $GlobalExists$$name$ = $cfb_current_folder$
+		:i $change$$cfb_current_folder$ = $cfb_root$
+		:i $change$$cfb_current_page$ = %i(0)
+	:i endif
+	:i $KineticSetlist_ShowCurtain$
+	:i $spawnscriptnow$$KineticSetlist_DoNextPack$
+	:i endfunction
+]
+
+Script KineticSetlist_PrevPack [
+	:i if $ScriptIsRunning$$ui_create_setlist_spawned$
+		:i return
+	:i endif
+	:i if $ScriptIsRunning$$KineticSetlist_DoNextPack$
+		:i return
+	:i endif
+	:i if $ScriptIsRunning$$KineticSetlist_DoPrevPack$
+		:i return
+	:i endif
+	:i if $GlobalExists$$name$ = $cfb_current_folder$
+		:i $change$$cfb_current_folder$ = $cfb_root$
+		:i $change$$cfb_current_page$ = %i(0)
+	:i endif
+	:i $KineticSetlist_ShowCurtain$
+	:i $spawnscriptnow$$KineticSetlist_DoPrevPack$
+	:i endfunction
+]
+
+Script KineticSetlist_EnterFolder [
+	:i $obj_getid$
+	:i if %GLOBAL%$ObjID$.$getsingletag$$target_folder$
+		:i $SoundEvent$${StructQBKey event = ui_sfx_select}$
+		:i $change$$cfb_current_folder$ = %GLOBAL%$target_folder$
+		:i $change$$cfb_current_page$ = %i(0)
+		:i $KineticSetlist_Build$
+	:i endif
+	:i endfunction
+]
+
+Script KineticSetlist_ChangePage [
+	:i $obj_getid$
+	:i if %GLOBAL%$ObjID$.$getsingletag$$target_page$
+		:i $SoundEvent$${StructQBKey event = ui_sfx_select}$
+		:i $change$$cfb_current_page$ = %GLOBAL%$target_page$
+		:i $KineticSetlist_Build$
+	:i endif
+	:i endfunction
+]
+
+Script KineticSetlist_MarqueeLoop [
+	:i while
+		:i if NOT $ScreenElementExists$$id$ = %GLOBAL%$lbl_id$
+			:i return
+		:i endif
+		:i $wait$%f(0.55)$seconds$
+		:i if NOT $ScreenElementExists$$id$ = %GLOBAL%$lbl_id$
+			:i return
+		:i endif
+		:i $SetScreenElementProps$$id$ = %GLOBAL%$lbl_id$$Pos$ = (%vec2(-1.0,0.0) * %GLOBAL%$shift$ + %vec2(0.0,15.0))$time$ = %GLOBAL%$dur$
+		:i $wait$%GLOBAL%$dur$$seconds$
+		:i if NOT $ScreenElementExists$$id$ = %GLOBAL%$lbl_id$
+			:i return
+		:i endif
+		:i $wait$%f(0.75)$seconds$
+		:i if NOT $ScreenElementExists$$id$ = %GLOBAL%$lbl_id$
+			:i return
+		:i endif
+		:i $SetScreenElementProps$$id$ = %GLOBAL%$lbl_id$$Pos$ = %vec2(0.0,15.0)$time$ = %f(0.45)
+		:i $wait$%f(0.45)$seconds$
+	:i loop_to
+	:i endfunction
+]
+
+Script KineticSetlist_TruncateLabel [
+	:i $StringToCharArray$$string$ = %GLOBAL%$str$
+	:i $GetArraySize$%GLOBAL%$char_array$
+	:i if (%GLOBAL%$array_size$ <= %i(4))
+		:i return
+	:i endif
+	:i $keep$ = (%GLOBAL%$array_size$ * ((%GLOBAL%$max_w$ - %f(14.0)) / %GLOBAL%$cur_w$))
+	:i $CastToInteger$$keep$
+	:i if (%GLOBAL%$keep$ < %i(1))
+		:i $keep$ = %i(1)
+	:i elseif (%GLOBAL%$keep$ >= %GLOBAL%$array_size$)
+		:i $keep$ = (%GLOBAL%$array_size$ - %i(1))
+	:i endif
+	:i $out$ = %s("")
+	:i $ci$ = %i(0)
+	:i while
+		:i $ch$ = (%GLOBAL%$char_array$:a{%GLOBAL%$ci$:a})
+		:i $FormatText$$textname$ = $out$%s("%a%b")$a$ = %GLOBAL%$out$$b$ = %GLOBAL%$ch$
+		:i $ci$ = (%GLOBAL%$ci$ + %i(1))
+	:i loop_to %GLOBAL%$keep$
+	:i $FormatText$$textname$ = $out$%s("%a...")$a$ = %GLOBAL%$out$
+	:i $SetScreenElementProps$$id$ = %GLOBAL%$lbl_id$$text$ = %GLOBAL%$out$
+	:i endfunction
+]
+
+Script KineticSetlist_AddCardDiffRow [
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_setlist_marker$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = (%vec2(796.0,0.0) + %vec2(0.0,1.0) * (%GLOBAL%$row_y$ + %f(1.0)))
+		:i $dims$ = %vec2(10.0,10.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = %GLOBAL%$dot_rgba$
+		:i $z_priority$ = %i(511)
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_setlist_marker$
+		:i $type$ = $TextElement$
+		:i $Pos$ = (%vec2(818.0,0.0) + %vec2(0.0,1.0) * %GLOBAL%$row_y$)
+		:i $just$ = :a{$left$$center$:a}
+		:i $font$ = $[2e5a5f81]$
+		:i $text$ = %GLOBAL%$label$
+		:i $Scale$ = %f(0.40)
+		:i $rgba$ = :a{%i(205)%i(210)%i(220)%i(220):a}
+		:i $z_priority$ = %i(511)
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_setlist_marker$
+		:i $local_id$ = %GLOBAL%$score_id$
+		:i $type$ = $TextElement$
+		:i $Pos$ = (%vec2(1204.0,0.0) + %vec2(0.0,1.0) * %GLOBAL%$row_y$)
+		:i $just$ = :a{$RIGHT$$center$:a}
+		:i $font$ = $[2e5a5f81]$
+		:i $text$ = %s("--")
+		:i $Scale$ = %f(0.42)
+		:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(250):a}
+		:i $z_priority$ = %i(511)
+	:i :s}
+	:i endfunction
+]
+
+Script KineticSetlist_ApplyRowFocus [
+	:i $KillSpawnedScript$${StructQBKey name = KineticSetlist_MarqueeLoop}$
+	:i if NOT $ScreenElementExists$$id$ = :s{%GLOBAL%$row_id$$child$ = $bg$:s}
+		:i $CreateScreenElement$:s{
+			:i $parent$ = %GLOBAL%$row_id$
+			:i $local_id$ = $bg$
+			:i $type$ = $SpriteElement$
+			:i $Pos$ = %vec2(0.0,3.0)
+			:i $dims$ = %vec2(592.0,50.0)
+			:i $just$ = :a{$left$$top$:a}
+			:i $texture$ = $white$
+			:i $rgba$ = %GLOBAL%$bg_rgba$
+			:i $alpha$ = %f(0.0)
+			:i $z_priority$ = %i(514)
+		:i :s}
+	:i endif
+	:i if NOT $ScreenElementExists$$id$ = :s{%GLOBAL%$row_id$$child$ = $bar$:s}
+		:i $CreateScreenElement$:s{
+			:i $parent$ = %GLOBAL%$row_id$
+			:i $local_id$ = $bar$
+			:i $type$ = $SpriteElement$
+			:i $Pos$ = %vec2(0.0,3.0)
+			:i $dims$ = %vec2(5.0,50.0)
+			:i $just$ = :a{$left$$top$:a}
+			:i $texture$ = $white$
+			:i $rgba$ = %GLOBAL%$bar_rgba$
+			:i $rot_angle$ = %f(6.0)
+			:i $alpha$ = %f(0.0)
+			:i $z_priority$ = %i(516)
+		:i :s}
+	:i endif
+	:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$row_id$$child$ = $bg$:s}$alpha$ = %f(1.0)$time$ = %f(0.10)
+	:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$row_id$$child$ = $bar$:s}$alpha$ = %f(1.0)$time$ = %f(0.10)
+	:i if %GLOBAL%$row_id$.$getsingletag$$lbl_id$
+		:i $SetScreenElementProps$$id$ = %GLOBAL%$lbl_id$$rgba$ = :a{%i(255)%i(255)%i(255)%i(255):a}$time$ = %f(0.10)
+		:i if %GLOBAL%$row_id$.$getsingletag$$is_long$
+			:i if (%GLOBAL%$is_long$ = %i(1))
+				:i %GLOBAL%$row_id$.$getsingletag$$full_title$
+				:i %GLOBAL%$row_id$.$getsingletag$$lbl_w$
+				:i %GLOBAL%$row_id$.$getsingletag$$lbl_x$
+				:i $SetScreenElementProps$$id$ = %GLOBAL%$lbl_id$$alpha$ = %f(0.0)
+				:i if $ScreenElementExists$$id$ = :s{%GLOBAL%$row_id$$child$ = $focus_clip$:s}
+					:i $DestroyScreenElement$$id$ = :s{%GLOBAL%$row_id$$child$ = $focus_clip$:s}
+				:i endif
+				:i $CreateScreenElement$:s{
+					:i $parent$ = %GLOBAL%$row_id$
+					:i $local_id$ = $focus_clip$
+					:i $type$ = $windowelement$
+					:i $Pos$ = (%vec2(1.0,0.0) * %GLOBAL%$lbl_x$ + %vec2(0.0,3.0))
+					:i $dims$ = (%vec2(1.0,0.0) * %GLOBAL%$lbl_w$ + %vec2(0.0,30.0))
+					:i $just$ = :a{$left$$top$:a}
+					:i $z_priority$ = %i(518)
+				:i :s}
+				:i $fc_id$ = %GLOBAL%$id$
+				:i $CreateScreenElement$:s{
+					:i $parent$ = %GLOBAL%$fc_id$
+					:i $local_id$ = $focus_lbl$
+					:i $type$ = $TextElement$
+					:i $Pos$ = %vec2(0.0,15.0)
+					:i $just$ = :a{$left$$center$:a}
+					:i $font$ = $fontgrid_title_a1$
+					:i $text$ = %GLOBAL%$full_title$
+					:i $Scale$ = %f(0.46)
+					:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(255):a}
+					:i $z_priority$ = %i(518)
+				:i :s}
+				:i $fl_id$ = %GLOBAL%$id$
+				:i $GetScreenElementDims$$id$ = %GLOBAL%$fl_id$
+				:i if (%GLOBAL%$width$ > %GLOBAL%$lbl_w$)
+					:i $shift$ = ((%GLOBAL%$width$ - %GLOBAL%$lbl_w$) + %f(16.0))
+					:i $dur$ = (%GLOBAL%$shift$ / %f(95.0))
+					:i if (%GLOBAL%$dur$ < %f(0.8))
+						:i $dur$ = %f(0.8)
+					:i endif
+					:i $spawnscriptnow$$KineticSetlist_MarqueeLoop$$params$ = :s{$lbl_id$ = %GLOBAL%$fl_id$$shift$ = %GLOBAL%$shift$$dur$ = %GLOBAL%$dur$:s}
+				:i endif
+			:i endif
+		:i endif
+	:i endif
+	:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$row_id$$child$ = $artist$:s}$rgba$ = :a{%i(251)%i(191)%i(36)%i(245):a}$time$ = %f(0.10)
+	:i endfunction
+]
+
+Script KineticSetlist_ClearRowFocus [
+	:i $KillSpawnedScript$${StructQBKey name = KineticSetlist_MarqueeLoop}$
+	:i if $ScreenElementExists$$id$ = :s{%GLOBAL%$row_id$$child$ = $focus_clip$:s}
+		:i $DestroyScreenElement$$id$ = :s{%GLOBAL%$row_id$$child$ = $focus_clip$:s}
+	:i endif
+	:i if $ScreenElementExists$$id$ = :s{%GLOBAL%$row_id$$child$ = $bg$:s}
+		:i $DestroyScreenElement$$id$ = :s{%GLOBAL%$row_id$$child$ = $bg$:s}
+	:i endif
+	:i if $ScreenElementExists$$id$ = :s{%GLOBAL%$row_id$$child$ = $bar$:s}
+		:i $DestroyScreenElement$$id$ = :s{%GLOBAL%$row_id$$child$ = $bar$:s}
+	:i endif
+	:i if %GLOBAL%$row_id$.$getsingletag$$lbl_id$
+		:i $SetScreenElementProps$$id$ = %GLOBAL%$lbl_id$$rgba$ = %GLOBAL%$idle_lbl_rgba$$alpha$ = %f(1.0)
+	:i endif
+	:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$row_id$$child$ = $artist$:s}$rgba$ = %GLOBAL%$idle_artist_rgba$$time$ = %f(0.08)
+	:i endfunction
+]
+
+Script KineticSetlist_DirFocus [
+	:i $obj_getid$
+	:i $KillSpawnedScript$${StructQBKey name = KineticSetlist_MarqueeLoop}$
+	:i if %GLOBAL%$ObjID$.$getsingletag$$dir_title$
+		:i if $ScreenElementExists$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_title$:s}
+			:i $SetScreenElementProps$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_title$:s}$text$ = %GLOBAL%$dir_title$
+		:i endif
+	:i endif
+	:i if %GLOBAL%$ObjID$.$getsingletag$$dir_sub$
+		:i if $ScreenElementExists$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_artist$:s}
+			:i $SetScreenElementProps$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_artist$:s}$text$ = %GLOBAL%$dir_sub$
+		:i endif
+	:i endif
+	:i if $ScreenElementExists$$id$ = $sl_card_stars$
+		:i $DestroyScreenElement$$id$ = $sl_card_stars$
+	:i endif
+	:i if $ScreenElementExists$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_sc_x$:s}
+		:i $SetScreenElementProps$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_sc_x$:s}$text$ = %s("--")$rgba$ = :a{%i(130)%i(138)%i(154)%i(150):a}
+	:i endif
+	:i if $ScreenElementExists$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_sc_h$:s}
+		:i $SetScreenElementProps$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_sc_h$:s}$text$ = %s("--")$rgba$ = :a{%i(130)%i(138)%i(154)%i(150):a}
+	:i endif
+	:i if $ScreenElementExists$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_sc_m$:s}
+		:i $SetScreenElementProps$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_sc_m$:s}$text$ = %s("--")$rgba$ = :a{%i(130)%i(138)%i(154)%i(150):a}
+	:i endif
+	:i if $ScreenElementExists$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_sc_e$:s}
+		:i $SetScreenElementProps$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_sc_e$:s}$text$ = %s("--")$rgba$ = :a{%i(130)%i(138)%i(154)%i(150):a}
+	:i endif
+	:i if $ScreenElementExists$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_sc_b$:s}
+		:i $SetScreenElementProps$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_sc_b$:s}$text$ = %s("--")$rgba$ = :a{%i(130)%i(138)%i(154)%i(150):a}
+	:i endif
+	:i $KineticSetlist_ApplyRowFocus$$row_id$ = %GLOBAL%$ObjID$$bg_rgba$ = :a{%i(245)%i(158)%i(11)%i(68):a}$bar_rgba$ = :a{%i(245)%i(158)%i(11)%i(255):a}
+	:i endfunction
+]
+
+Script KineticSetlist_DirUnfocus [
+	:i $obj_getid$
+	:i $KineticSetlist_ClearRowFocus$$row_id$ = %GLOBAL%$ObjID$$idle_lbl_rgba$ = :a{%i(251)%i(191)%i(36)%i(230):a}$idle_artist_rgba$ = :a{%i(180)%i(185)%i(198)%i(190):a}
+	:i endfunction
+]
+
+Script KineticSetlist_AddDirRow [
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_setlist_vmenu$
+		:i $type$ = $ContainerElement$
+		:i $dims$ = %vec2(600.0,56.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $event_handlers$ = :a{
+			:i :s{$focus$$KineticSetlist_DirFocus$:s}
+			:i :s{$unfocus$$KineticSetlist_DirUnfocus$:s}
+			:i :s{$pad_choose$%GLOBAL%$choose_script$:s}
+			:i :s{$pad_start$$KineticSetlist_Choose$:s}
+		:i :a}
+	:i :s}
+	:i $rid$ = %GLOBAL%$id$
+	:i %GLOBAL%$rid$.$settags$:s{
+		:i $dir_title$ = %GLOBAL%$dir_title$
+		:i $dir_sub$ = %GLOBAL%$dir_sub$
+	:i :s}
+	:i if $GotParam$$target_folder$
+		:i %GLOBAL%$rid$.$settags$$target_folder$ = %GLOBAL%$target_folder$
+	:i endif
+	:i if $GotParam$$target_page$
+		:i %GLOBAL%$rid$.$settags$$target_page$ = %GLOBAL%$target_page$
+	:i endif
+	:i $tx$ = %f(16.0)
+	:i $tw$ = %f(540.0)
+	:i if $GotParam$$show_folder_icon$
+		:i $tx$ = %f(48.0)
+		:i $tw$ = %f(508.0)
+		:i $CreateScreenElement$:s{
+			:i $parent$ = %GLOBAL%$rid$
+			:i $type$ = $SpriteElement$
+			:i $Pos$ = %vec2(16.0,16.0)
+			:i $dims$ = %vec2(10.0,4.0)
+			:i $just$ = :a{$left$$top$:a}
+			:i $texture$ = $white$
+			:i $rgba$ = :a{%i(245)%i(158)%i(11)%i(255):a}
+			:i $z_priority$ = %i(517)
+		:i :s}
+		:i $CreateScreenElement$:s{
+			:i $parent$ = %GLOBAL%$rid$
+			:i $type$ = $SpriteElement$
+			:i $Pos$ = %vec2(16.0,20.0)
+			:i $dims$ = %vec2(22.0,15.0)
+			:i $just$ = :a{$left$$top$:a}
+			:i $texture$ = $white$
+			:i $rgba$ = :a{%i(245)%i(158)%i(11)%i(230):a}
+			:i $z_priority$ = %i(517)
+		:i :s}
+	:i endif
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$rid$
+		:i $local_id$ = $title$
+		:i $type$ = $TextElement$
+		:i $Pos$ = (%vec2(1.0,0.0) * %GLOBAL%$tx$ + %vec2(0.0,18.0))
+		:i $just$ = :a{$left$$center$:a}
+		:i $font$ = $fontgrid_title_a1$
+		:i $text$ = %GLOBAL%$dir_title$
+		:i $Scale$ = %f(0.46)
+		:i $rgba$ = :a{%i(251)%i(191)%i(36)%i(230):a}
+		:i $z_priority$ = %i(517)
+	:i :s}
+	:i $lbl_id$ = %GLOBAL%$id$
+	:i $is_long$ = %i(0)
+	:i $GetScreenElementDims$$id$ = %GLOBAL%$lbl_id$
+	:i if (%GLOBAL%$width$ > %GLOBAL%$tw$)
+		:i $is_long$ = %i(1)
+		:i $KineticSetlist_TruncateLabel$$lbl_id$ = %GLOBAL%$lbl_id$$str$ = %GLOBAL%$dir_title$$cur_w$ = %GLOBAL%$width$$max_w$ = %GLOBAL%$tw$
+	:i endif
+	:i %GLOBAL%$rid$.$settags$$lbl_id$ = %GLOBAL%$lbl_id$$lbl_w$ = %GLOBAL%$tw$$lbl_x$ = %GLOBAL%$tx$$is_long$ = %GLOBAL%$is_long$$full_title$ = %GLOBAL%$dir_title$
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$rid$
+		:i $local_id$ = $artist$
+		:i $type$ = $TextElement$
+		:i $Pos$ = (%vec2(1.0,0.0) * %GLOBAL%$tx$ + %vec2(0.0,40.0))
+		:i $just$ = :a{$left$$center$:a}
+		:i $font$ = $[2e5a5f81]$
+		:i $text$ = %GLOBAL%$dir_sub$
+		:i $Scale$ = %f(0.32)
+		:i $rgba$ = :a{%i(180)%i(185)%i(198)%i(190):a}
+		:i $z_priority$ = %i(517)
+	:i :s}
+	:i endfunction
+]
+
+Script KineticSetlist_Sort [
+	:i $KineticSetlist_ShowCurtain$
+	:i $setlist_switch_sort$$for_custom_setlist$ = %i(0)
+	:i endfunction
+]
+
+Script KineticSetlist_Build [
+	:i $KillSpawnedScript$$name$ = $KineticSetlist_HeaderMarquee$
+	:i $KillSpawnedScript$$name$ = $KineticSetlist_MarqueeLoop$
+	:i if (~$kinetic_fc_tex_loaded$ = %i(0))
+		:i $[23f85a50]$$id$ = $kinetic_fc_medal$$path$ = %s("../MODS/KineticSlashUI/kinetic_fc_medal")$category$ = $kinetic_ui$
+		:i $[9dfefc49]$$id$ = $kinetic_fc_medal$
+		:i $change$${StructInt kinetic_fc_tex_loaded = 1}$
+	:i endif
+	:i if $ScreenElementExists$$id$ = $generic_menu$
+		:i $DestroyScreenElement$$id$ = $generic_menu$
+	:i endif
+	:i $printf$%s("[KineticUI] Building 16:9 Widescreen Kinetic Slash Setlist v%v...")$v$ = (~$kinetic_ui_version$)
+
+	:i if NOT $ScreenElementExists$$id$ = $setlist_menu$
+		:i return
+	:i endif
+	:i $GetScreenElementChildren$$id$ = $setlist_menu$
+	:i $stock_children$ = %GLOBAL%$children$
+	:i $stock_count$ = %i(0)
+	:i if $GotParam$$children$
+		:i $GetArraySize$%GLOBAL%$stock_children$
+		:i $stock_count$ = %GLOBAL%$array_size$
+	:i endif
+	:i $use_cfb$ = %i(0)
+	:i if $GlobalExists$$name$ = $custom_folder_index_ready$
+		:i if $GlobalExists$$name$ = $custom_folder_nodes$
+			:i if $GlobalExists$$name$ = $cfb_current_folder$
+				:i $GetArraySize$~$[89ed5a6c]$
+				:i if (%GLOBAL%$array_size$ > %i(0))
+					:i $chk_cat$ = (~$[89ed5a6c]$:a{~$[a53a708a]$:a})
+					:i if $StructureContains$$structure$ = %GLOBAL%$chk_cat$$id$
+						:i if ((%GLOBAL%$chk_cat$->$id$) = $[3fce3623]$)
+							:i $use_cfb$ = %i(1)
+						:i endif
+					:i endif
+				:i endif
+			:i endif
+		:i endif
+	:i endif
+	:i if (%GLOBAL%$use_cfb$ = %i(0))
+		:i if (%GLOBAL%$stock_count$ = %i(0))
+			:i return
+		:i endif
+	:i endif
+
+	:i $KillSpawnedScript$${StructQBKey name = wait_and_unblock_setlist_menu}$
+	:i $KillSpawnedScript$${StructQBKey name = ui_setlist_focus_song}$
+	:i $setlist_menu$.$obj_killspawnedscript$${StructQBKey name = wait_and_unblock_setlist_menu}$
+	:i $startrendering$
+
+	:i if $ScreenElementExists$$id$ = $kinetic_setlist_marker$
+		:i $DestroyScreenElement$$id$ = $kinetic_setlist_marker$
+	:i endif
+	:i if $ScreenElementExists$$id$ = $kinetic_setlist_vmenu$
+		:i $DestroyScreenElement$$id$ = $kinetic_setlist_vmenu$
+	:i endif
+
+	:i $LaunchEvent$$type$ = $unfocus$$target$ = $setlist_menu$
+	:i $setlist_menu$.$se_setprops$$block_events$$not_focusable$
+	:i $change$${StructString target_menu_camera = "setlist"}$
+
+	:i if $ScreenElementExists$$id$ = $custom_setlist_helper_container$
+		:i $custom_setlist_helper_container$.$se_setprops$$alpha$ = %f(0.0)
+	:i endif
+
+	:i $GetScreenElementChildren$$id$ = $SetlistInterface$
+	:i if $GotParam$$children$
+		:i $GetArraySize$%GLOBAL%$children$
+		:i if (%GLOBAL%$array_size$ > %i(0))
+			:i $hi$ = %i(0)
+			:i while
+				:i $hc$ = (%GLOBAL%$children$:a{%GLOBAL%$hi$:a})
+				:i %GLOBAL%$hc$.$se_setprops$$alpha$ = %f(0.0)
+				:i $hi$ = (%GLOBAL%$hi$ + %i(1))
+			:i loop_to %GLOBAL%$array_size$
+		:i endif
+	:i endif
+
+	:i $pack_title$ = %s("SETLIST")
+	:i $pack_idx$ = %i(1)
+	:i $pack_total$ = %i(1)
+	:i $has_pack_logo$ = %i(0)
+	:i $pack_logo_tex$ = $white$
+	:i $GetArraySize$~$[89ed5a6c]$
+	:i if (%GLOBAL%$array_size$ > %i(0))
+		:i $pack_total$ = %GLOBAL%$array_size$
+		:i $pack_idx$ = (~$[a53a708a]$ + %i(1))
+		:i $cur_cat$ = (~$[89ed5a6c]$:a{~$[a53a708a]$:a})
+		:i if $StructureContains$$structure$ = %GLOBAL%$cur_cat$$id$
+			:i if $[1700bd77]$$id$ = (%GLOBAL%$cur_cat$->$id$)
+				:i $cat_info$ = %GLOBAL%$[0f25daf7]$
+				:i if $StructureContains$$structure$ = %GLOBAL%$cat_info$$Title$
+					:i $pack_title$ = (%GLOBAL%$cat_info$->$Title$)
+				:i endif
+				:i if $StructureContains$$structure$ = %GLOBAL%$cat_info$$logo$
+					:i $pack_logo_tex$ = (%GLOBAL%$cat_info$->$logo$)
+					:i $has_pack_logo$ = %i(1)
+				:i endif
+			:i endif
+		:i endif
+	:i endif
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $SetlistInterface$
+		:i $id$ = $kinetic_setlist_marker$
+		:i $type$ = $ContainerElement$
+		:i $Pos$ = %vec2(0.0,0.0)
+		:i $dims$ = %vec2(1280.0,720.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $z_priority$ = %i(500)
+	:i :s}
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_setlist_marker$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(0.0,0.0)
+		:i $dims$ = %vec2(1280.0,720.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(8)%i(8)%i(12)%i(105):a}
+		:i $z_priority$ = %i(501)
+	:i :s}
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_setlist_marker$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(-160.0,-140.0)
+		:i $dims$ = %vec2(890.0,1040.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(8)%i(8)%i(12)%i(244):a}
+		:i $rot_angle$ = %f(6.0)
+		:i $z_priority$ = %i(502)
+	:i :s}
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_setlist_marker$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(726.0,-60.0)
+		:i $dims$ = %vec2(4.0,880.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(244)%i(63)%i(94)%i(238):a}
+		:i $rot_angle$ = %f(6.0)
+		:i $z_priority$ = %i(505)
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_setlist_marker$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(736.0,-60.0)
+		:i $dims$ = %vec2(2.0,880.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(245)%i(158)%i(11)%i(175):a}
+		:i $rot_angle$ = %f(6.0)
+		:i $z_priority$ = %i(505)
+	:i :s}
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_setlist_marker$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(0.0,656.0)
+		:i $dims$ = %vec2(1280.0,64.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(8)%i(8)%i(12)%i(244):a}
+		:i $z_priority$ = %i(507)
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_setlist_marker$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(0.0,655.0)
+		:i $dims$ = %vec2(1280.0,1.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(38):a}
+		:i $z_priority$ = %i(508)
+	:i :s}
+
+	:i if $ScreenElementExists$$id$ = $kinetic_sl_pack_hdr$
+		:i $DestroyScreenElement$$id$ = $kinetic_sl_pack_hdr$
+	:i endif
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_setlist_marker$
+		:i $local_id$ = $sl_pack_clip$
+		:i $type$ = $windowelement$
+		:i $Pos$ = %vec2(48.0,20.0)
+		:i $dims$ = %vec2(596.0,42.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $z_priority$ = %i(510)
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$id$
+		:i $id$ = $kinetic_sl_pack_hdr$
+		:i $type$ = $TextElement$
+		:i $Pos$ = %vec2(0.0,21.0)
+		:i $just$ = :a{$left$$center$:a}
+		:i $font$ = $fontgrid_title_a1$
+		:i $text$ = %GLOBAL%$pack_title$
+		:i $Scale$ = %f(0.66)
+		:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(255):a}
+		:i $z_priority$ = %i(510)
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_setlist_marker$
+		:i $local_id$ = $sl_count$
+		:i $type$ = $TextElement$
+		:i $Pos$ = %vec2(48.0,64.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $font$ = $[2e5a5f81]$
+		:i $text$ = %s("")
+		:i $Scale$ = %f(0.34)
+		:i $rgba$ = :a{%i(245)%i(158)%i(11)%i(235):a}
+		:i $z_priority$ = %i(510)
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_setlist_marker$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(48.0,90.0)
+		:i $dims$ = %vec2(476.0,3.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(244)%i(63)%i(94)%i(255):a}
+		:i $z_priority$ = %i(510)
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_setlist_marker$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(528.0,90.0)
+		:i $dims$ = %vec2(120.0,3.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(245)%i(158)%i(11)%i(240):a}
+		:i $z_priority$ = %i(510)
+	:i :s}
+
+	:i if (%GLOBAL%$has_pack_logo$ = %i(1))
+		:i $CreateScreenElement$:s{
+			:i $parent$ = $kinetic_setlist_marker$
+			:i $local_id$ = $sl_logo$
+			:i $type$ = $SpriteElement$
+			:i $Pos$ = %vec2(1000.0,96.0)
+			:i $dims$ = %vec2(144.0,144.0)
+			:i $just$ = :a{$center$$center$:a}
+			:i $texture$ = %GLOBAL%$pack_logo_tex$
+			:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(248):a}
+			:i $z_priority$ = %i(510)
+		:i :s}
+	:i endif
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_setlist_marker$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(769.0,183.0)
+		:i $dims$ = %vec2(462.0,396.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(38):a}
+		:i $z_priority$ = %i(508)
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_setlist_marker$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(770.0,184.0)
+		:i $dims$ = %vec2(460.0,394.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(11)%i(11)%i(16)%i(236):a}
+		:i $z_priority$ = %i(509)
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_setlist_marker$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(769.0,183.0)
+		:i $dims$ = %vec2(390.0,3.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(244)%i(63)%i(94)%i(255):a}
+		:i $z_priority$ = %i(510)
+	:i :s}
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_setlist_marker$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(1159.0,183.0)
+		:i $dims$ = %vec2(72.0,3.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(245)%i(158)%i(11)%i(255):a}
+		:i $z_priority$ = %i(510)
+	:i :s}
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_setlist_marker$
+		:i $local_id$ = $sl_title$
+		:i $type$ = $TextBlockElement$
+		:i $Pos$ = %vec2(796.0,206.0)
+		:i $dims$ = %vec2(408.0,82.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $internal_just$ = :a{$left$$top$:a}
+		:i $font$ = $fontgrid_title_a1$
+		:i $text$ = %s("")
+		:i $internal_scale$ = %f(0.76)
+		:i $fit_width$ = $wrap$
+		:i $fit_height$ = $scale down if larger$
+		:i $single_line$ = $false$
+		:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(255):a}
+		:i $z_priority$ = %i(511)
+	:i :s}
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_setlist_marker$
+		:i $local_id$ = $sl_artist$
+		:i $type$ = $TextBlockElement$
+		:i $Pos$ = %vec2(796.0,296.0)
+		:i $dims$ = %vec2(408.0,28.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $internal_just$ = :a{$left$$top$:a}
+		:i $font$ = $[2e5a5f81]$
+		:i $text$ = %s("")
+		:i $internal_scale$ = %f(0.46)
+		:i $fit_width$ = $scale each line if larger$
+		:i $fit_height$ = $scale down if larger$
+		:i $scale_mode$ = $proportional$
+		:i $single_line$ = $true$
+		:i $rgba$ = :a{%i(251)%i(191)%i(36)%i(245):a}
+		:i $z_priority$ = %i(511)
+	:i :s}
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_setlist_marker$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = %vec2(796.0,336.0)
+		:i $dims$ = %vec2(408.0,1.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(35):a}
+		:i $z_priority$ = %i(511)
+	:i :s}
+
+	:i $KineticSetlist_AddCardDiffRow$$row_y$ = %f(353.0)$label$ = %s("EXPERT")$score_id$ = $sl_sc_x$$dot_rgba$ = :a{%i(244)%i(63)%i(94)%i(255):a}
+	:i $KineticSetlist_AddCardDiffRow$$row_y$ = %f(392.0)$label$ = %s("HARD")$score_id$ = $sl_sc_h$$dot_rgba$ = :a{%i(59)%i(130)%i(246)%i(255):a}
+	:i $KineticSetlist_AddCardDiffRow$$row_y$ = %f(431.0)$label$ = %s("MEDIUM")$score_id$ = $sl_sc_m$$dot_rgba$ = :a{%i(234)%i(179)%i(8)%i(255):a}
+	:i $KineticSetlist_AddCardDiffRow$$row_y$ = %f(470.0)$label$ = %s("EASY")$score_id$ = $sl_sc_e$$dot_rgba$ = :a{%i(34)%i(197)%i(94)%i(255):a}
+	:i $KineticSetlist_AddCardDiffRow$$row_y$ = %f(509.0)$label$ = %s("BEGINNER")$score_id$ = $sl_sc_b$$dot_rgba$ = :a{%i(148)%i(163)%i(184)%i(255):a}
+
+	:i $CreateScreenElement$:s{
+		:i $type$ = $scrollingmenu$
+		:i $parent$ = $kinetic_setlist_marker$
+		:i $local_id$ = $sl_scroll$
+		:i $isvertical$ = $true$
+		:i $adjust_visibility$ = $true$
+		:i $center_selection$ = $false$
+		:i $top_selection$ = $false$
+		:i $Pos$ = %vec2(48.0,104.0)
+		:i $dims$ = %vec2(604.0,536.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $z_priority$ = %i(515)
+	:i :s}
+	:i $sl_scroll_id$ = %GLOBAL%$id$
+
+	:i $CreateScreenElement$:s{
+		:i $type$ = $vmenu$
+		:i $parent$ = %GLOBAL%$sl_scroll_id$
+		:i $id$ = $kinetic_setlist_vmenu$
+		:i $dims$ = %vec2(604.0,536.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $internal_just$ = :a{$left$$top$:a}
+		:i $padding_scale$ = %f(1.0)
+		:i $event_handlers$ = :a{
+			:i :s{$pad_up$$[33cd0ff2]$$params$ = :s{$up$:s}:s}
+			:i :s{$pad_down$$[33cd0ff2]$$params$ = :s{$down$:s}:s}
+			:i :s{$pad_left$$KineticSetlist_PageJump$$params$ = :s{$dir$ = %i(0):s}:s}
+			:i :s{$pad_right$$KineticSetlist_PageJump$$params$ = :s{$dir$ = %i(1):s}:s}
+			:i :s{$pad_red$$KineticSetlist_Back$:s}
+			:i :s{$pad_select$$KineticSetlist_ClearQueue$:s}
+			:i :s{$pad_r1$$KineticSetlist_ClearQueue$:s}
+			:i :s{$pad_option2$$KineticSetlist_Sort$:s}
+			:i :s{$pad_option$$KineticSetlist_NextPack$:s}
+			:i :s{$pad_l1$$KineticSetlist_PrevPack$:s}
+		:i :a}
+		:i $position_children$ = $true$
+	:i :s}
+
+	:i $added_songs$ = %i(0)
+	:i $restore_sl_idx$ = %i(0)
+	:i if $ScreenElementExists$$id$ = $setlist_menu$
+		:i $LaunchEvent$$type$ = $unfocus$$target$ = $setlist_menu$
+		:i $setlist_menu$.$se_setprops$$block_events$$not_focusable$
+	:i endif
+	:i if (%GLOBAL%$use_cfb$ = %i(1))
+		:i $cur_fid$ = (~$cfb_current_folder$)
+		:i if NOT $StructureContains$$structure$ = ~$custom_folder_nodes$%GLOBAL%$cur_fid$
+			:i $cur_fid$ = $cfb_root$
+			:i $change$$cfb_current_folder$ = $cfb_root$
+		:i endif
+		:i $fnode$ = (~$custom_folder_nodes$->%GLOBAL%$cur_fid$)
+		:i $fname$ = (%GLOBAL%$fnode$->$name$)
+		:i if $ScreenElementExists$$id$ = $kinetic_sl_pack_hdr$
+			:i $SetScreenElementProps$$id$ = $kinetic_sl_pack_hdr$$text$ = %GLOBAL%$fname$$Pos$ = %vec2(0.0,21.0)
+			:i $KillSpawnedScript$$name$ = $KineticSetlist_HeaderMarquee$
+			:i $spawnscriptnow$$KineticSetlist_HeaderMarquee$
+		:i endif
+		:i $fpar$ = (%GLOBAL%$fnode$->$parent$)
+		:i if NOT (%GLOBAL%$fpar$ = $None$)
+			:i $KineticSetlist_AddDirRow$$dir_title$ = %s(".. BACK")$dir_sub$ = %s("RETURN TO PARENT FOLDER")$choose_script$ = $KineticSetlist_EnterFolder$$target_folder$ = %GLOBAL%$fpar$
+			:i $added_songs$ = (%GLOBAL%$added_songs$ + %i(1))
+		:i endif
+		:i $fsubs$ = (%GLOBAL%$fnode$->$subfolders$)
+		:i $GetArraySize$%GLOBAL%$fsubs$
+		:i $dir_cnt$ = %GLOBAL%$array_size$
+		:i if (%GLOBAL%$dir_cnt$ > %i(0))
+			:i $di$ = %i(0)
+			:i while
+				:i $did$ = (%GLOBAL%$fsubs$:a{%GLOBAL%$di$:a})
+				:i if $StructureContains$$structure$ = ~$custom_folder_nodes$%GLOBAL%$did$
+					:i $dnode$ = (~$custom_folder_nodes$->%GLOBAL%$did$)
+					:i $dname$ = (%GLOBAL%$dnode$->$name$)
+					:i $dtot$ = (%GLOBAL%$dnode$->$total_songs$)
+					:i $FormatText$$textname$ = $dsub$%s("FOLDER  -  %c SONGS")$c$ = %GLOBAL%$dtot$
+					:i $KineticSetlist_AddDirRow$$dir_title$ = %GLOBAL%$dname$$dir_sub$ = %GLOBAL%$dsub$$choose_script$ = $KineticSetlist_EnterFolder$$target_folder$ = %GLOBAL%$did$$show_folder_icon$ = %i(1)
+					:i $added_songs$ = (%GLOBAL%$added_songs$ + %i(1))
+				:i endif
+				:i $di$ = (%GLOBAL%$di$ + %i(1))
+			:i loop_to %GLOBAL%$dir_cnt$
+		:i endif
+		:i $fsongs$ = (%GLOBAL%$fnode$->$songs$)
+		:i $GetArraySize$%GLOBAL%$fsongs$
+		:i $tot_s$ = %GLOBAL%$array_size$
+		:i $psize$ = (~$cfb_page_size$)
+		:i $page$ = (~$cfb_current_page$)
+		:i $start_i$ = (%GLOBAL%$page$ * %GLOBAL%$psize$)
+		:i if (%GLOBAL%$start_i$ >= %GLOBAL%$tot_s$)
+			:i $page$ = %i(0)
+			:i $start_i$ = %i(0)
+			:i $change$$cfb_current_page$ = %i(0)
+		:i endif
+		:i if (%GLOBAL%$page$ > %i(0))
+			:i $prev_p$ = (%GLOBAL%$page$ - %i(1))
+			:i $KineticSetlist_AddDirRow$$dir_title$ = %s("<< PREVIOUS PAGE")$dir_sub$ = %s("SHOW EARLIER SONGS IN THIS FOLDER")$choose_script$ = $KineticSetlist_ChangePage$$target_page$ = %GLOBAL%$prev_p$
+			:i $added_songs$ = (%GLOBAL%$added_songs$ + %i(1))
+		:i endif
+		:i $end_i$ = (%GLOBAL%$start_i$ + %GLOBAL%$psize$)
+		:i if (%GLOBAL%$end_i$ > %GLOBAL%$tot_s$)
+			:i $end_i$ = %GLOBAL%$tot_s$
+		:i endif
+		:i $cnt$ = (%GLOBAL%$end_i$ - %GLOBAL%$start_i$)
+		:i if (%GLOBAL%$cnt$ > %i(0))
+			:i $getplayerinfo$%i(1)$part$
+			:i $part_nl$ = (~$part_list_props$->%GLOBAL%$part$->$text_nl$)
+			:i $si$ = %GLOBAL%$start_i$
+			:i while
+				:i $sk$ = (%GLOBAL%$fsongs$:a{%GLOBAL%$si$:a})
+				:i if $StructureContains$$structure$ = ~$gh_songlist_props$%GLOBAL%$sk$
+					:i $sprop$ = (~$gh_songlist_props$->%GLOBAL%$sk$)
+					:i $st_title$ = %s("UNKNOWN")
+					:i $st_artist$ = %s("")
+					:i if $StructureContains$$structure$ = %GLOBAL%$sprop$$Title$
+						:i $st_title$ = (%GLOBAL%$sprop$->$Title$)
+					:i endif
+					:i if $StructureContains$$structure$ = %GLOBAL%$sprop$$artist$
+						:i $st_artist$ = (%GLOBAL%$sprop$->$artist$)
+					:i endif
+					:i $sc_x$ = %s("--")
+					:i $sc_h$ = %s("--")
+					:i $sc_m$ = %s("--")
+					:i $sc_e$ = %s("--")
+					:i $sc_b$ = %s("--")
+					:i $best_stars$ = %i(0)
+					:i $best_fc$ = %i(0)
+					:i $badge_str$ = %s("")
+					:i if $StructureContains$$structure$ = %GLOBAL%$sprop$$name$
+						:i $sprefix$ = (%GLOBAL%$sprop$->$name$)
+						:i $get_quickplay_song_stars$$song$ = %GLOBAL%$sprefix$$difficulty_text_nl$ = %s("expert")$part$ = %GLOBAL%$part_nl$
+						:i if (%GLOBAL%$stars$ > %i(0))
+							:i $best_stars$ = %GLOBAL%$stars$
+							:i if (%GLOBAL%$percent100$ = %i(1))
+								:i $best_fc$ = %i(1)
+							:i endif
+						:i endif
+						:i if (%GLOBAL%$best_stars$ = %i(0))
+							:i $get_quickplay_song_stars$$song$ = %GLOBAL%$sprefix$$difficulty_text_nl$ = %s("hard")$part$ = %GLOBAL%$part_nl$
+							:i if (%GLOBAL%$stars$ > %i(0))
+								:i $best_stars$ = %GLOBAL%$stars$
+							:i endif
+						:i endif
+						:i if (%GLOBAL%$best_stars$ = %i(0))
+							:i $get_quickplay_song_stars$$song$ = %GLOBAL%$sprefix$$difficulty_text_nl$ = %s("medium")$part$ = %GLOBAL%$part_nl$
+							:i if (%GLOBAL%$stars$ > %i(0))
+								:i $best_stars$ = %GLOBAL%$stars$
+							:i endif
+						:i endif
+						:i if (%GLOBAL%$best_stars$ = %i(0))
+							:i $get_quickplay_song_stars$$song$ = %GLOBAL%$sprefix$$difficulty_text_nl$ = %s("easy")$part$ = %GLOBAL%$part_nl$
+							:i if (%GLOBAL%$stars$ > %i(0))
+								:i $best_stars$ = %GLOBAL%$stars$
+							:i endif
+						:i endif
+						:i if (%GLOBAL%$best_stars$ = %i(0))
+							:i $get_quickplay_song_stars$$song$ = %GLOBAL%$sprefix$$difficulty_text_nl$ = %s("easy_rhythm")$part$ = %GLOBAL%$part_nl$
+							:i if (%GLOBAL%$stars$ > %i(0))
+								:i $best_stars$ = %GLOBAL%$stars$
+							:i endif
+						:i endif
+					:i endif
+					:i if (%GLOBAL%$sk$ = ~$kinetic_last_sl_song$)
+						:i $restore_sl_idx$ = %GLOBAL%$added_songs$
+					:i endif
+					:i $KineticSetlist_AddRow$:s{
+						:i $song$ = %GLOBAL%$sk$
+						:i $st_title$ = %GLOBAL%$st_title$
+						:i $st_artist$ = %GLOBAL%$st_artist$
+						:i $best_fc$ = %GLOBAL%$best_fc$
+						:i $best_stars$ = %GLOBAL%$best_stars$
+					:i :s}
+					:i $added_songs$ = (%GLOBAL%$added_songs$ + %i(1))
+				:i endif
+				:i $si$ = (%GLOBAL%$si$ + %i(1))
+			:i loop_to %GLOBAL%$cnt$
+		:i endif
+		:i if (%GLOBAL%$end_i$ < %GLOBAL%$tot_s$)
+			:i $next_p$ = (%GLOBAL%$page$ + %i(1))
+			:i $KineticSetlist_AddDirRow$$dir_title$ = %s("NEXT PAGE >>")$dir_sub$ = %s("SHOW MORE SONGS IN THIS FOLDER")$choose_script$ = $KineticSetlist_ChangePage$$target_page$ = %GLOBAL%$next_p$
+			:i $added_songs$ = (%GLOBAL%$added_songs$ + %i(1))
+		:i endif
+		:i $ftot_all$ = (%GLOBAL%$fnode$->$total_songs$)
+		:i if (%GLOBAL%$dir_cnt$ > %i(0))
+			:i $FormatText$$textname$ = $cnt_str$%s("%d FOLDERS  -  %n SONGS")$d$ = %GLOBAL%$dir_cnt$$n$ = %GLOBAL%$ftot_all$
+		:i else
+			:i $FormatText$$textname$ = $cnt_str$%s("%n SONGS")$n$ = %GLOBAL%$ftot_all$
+		:i endif
+	:i else
+		:i $si$ = %i(0)
+		:i while
+			:i $ch$ = (%GLOBAL%$stock_children$:a{%GLOBAL%$si$:a})
+			:i if %GLOBAL%$ch$.$getsingletag$$song$
+				:i if (%GLOBAL%$song$ = ~$kinetic_last_sl_song$)
+					:i $restore_sl_idx$ = %GLOBAL%$added_songs$
+				:i endif
+				:i $st_title$ = %s("UNKNOWN")
+				:i $st_artist$ = %s("")
+				:i if %GLOBAL%$ch$.$getsingletag$$song_title$
+					:i $st_title$ = %GLOBAL%$song_title$
+				:i endif
+				:i if %GLOBAL%$ch$.$getsingletag$$song_artist$
+					:i $st_artist$ = %GLOBAL%$song_artist$
+				:i endif
+				:i $best_stars$ = %i(0)
+				:i $best_fc$ = %i(0)
+				:i if %GLOBAL%$ch$.$getsingletag$$expert_stars$
+					:i if (%GLOBAL%$expert_stars$ > %i(0))
+						:i $best_stars$ = %GLOBAL%$expert_stars$
+						:i if %GLOBAL%$ch$.$getsingletag$$expert_percent100$
+							:i if (%GLOBAL%$expert_percent100$ = %i(1))
+								:i $best_fc$ = %i(1)
+							:i endif
+						:i endif
+					:i endif
+				:i endif
+				:i if (%GLOBAL%$best_stars$ = %i(0))
+					:i if %GLOBAL%$ch$.$getsingletag$$hard_stars$
+						:i if (%GLOBAL%$hard_stars$ > %i(0))
+							:i $best_stars$ = %GLOBAL%$hard_stars$
+						:i endif
+					:i endif
+				:i endif
+				:i if (%GLOBAL%$best_stars$ = %i(0))
+					:i if %GLOBAL%$ch$.$getsingletag$$medium_stars$
+						:i if (%GLOBAL%$medium_stars$ > %i(0))
+							:i $best_stars$ = %GLOBAL%$medium_stars$
+						:i endif
+					:i endif
+				:i endif
+				:i if (%GLOBAL%$best_stars$ = %i(0))
+					:i if %GLOBAL%$ch$.$getsingletag$$easy_stars$
+						:i if (%GLOBAL%$easy_stars$ > %i(0))
+							:i $best_stars$ = %GLOBAL%$easy_stars$
+						:i endif
+					:i endif
+				:i endif
+				:i if (%GLOBAL%$best_stars$ = %i(0))
+					:i if %GLOBAL%$ch$.$getsingletag$$beginner_stars$
+						:i if (%GLOBAL%$beginner_stars$ > %i(0))
+							:i $best_stars$ = %GLOBAL%$beginner_stars$
+						:i endif
+					:i endif
+				:i endif
+				:i $KineticSetlist_AddRow$:s{
+					:i $song$ = %GLOBAL%$song$
+					:i $st_title$ = %GLOBAL%$st_title$
+					:i $st_artist$ = %GLOBAL%$st_artist$
+					:i $best_fc$ = %GLOBAL%$best_fc$
+					:i $best_stars$ = %GLOBAL%$best_stars$
+				:i :s}
+				:i $added_songs$ = (%GLOBAL%$added_songs$ + %i(1))
+			:i endif
+			:i $si$ = (%GLOBAL%$si$ + %i(1))
+		:i loop_to %GLOBAL%$stock_count$
+		:i $FormatText$$textname$ = $cnt_str$%s("PACK %p/%t  -  %n SONGS")$p$ = %GLOBAL%$pack_idx$$t$ = %GLOBAL%$pack_total$$n$ = %GLOBAL%$added_songs$
+	:i endif
+	:i if (~$kinetic_sl_queue_count$ > %i(0))
+		:i $FormatText$$textname$ = $cnt_str$%s("QUEUE %q/%m  -  START PLAY  -  BACK CLEAR")$q$ = (~$kinetic_sl_queue_count$)$m$ = (~$[9e320007]$)
+	:i endif
+	:i $SetScreenElementProps$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_count$:s}$text$ = %GLOBAL%$cnt_str$
+
+	:i $KineticSetlist_BuildFooter$
+
+	:i $wait$%i(1)$gameframe$
+	:i if $ScreenElementExists$$id$ = $setlist_menu$
+		:i $LaunchEvent$$type$ = $unfocus$$target$ = $setlist_menu$
+		:i $setlist_menu$.$se_setprops$$block_events$$not_focusable$
+	:i endif
+	:i if $ScreenElementExists$$id$ = $SetlistInterface$
+		:i $SetlistInterface$.$se_setprops$$alpha$ = %f(1.0)
+	:i endif
+	:i if (%GLOBAL%$added_songs$ > %i(0))
+		:i if $ScreenElementExists$$id$ = $kinetic_setlist_vmenu$
+			:i $kinetic_setlist_vmenu$.$se_setprops$$unblock_events$
+			:i $LaunchEvent$$type$ = $focus$$target$ = $kinetic_setlist_vmenu$$Data$ = :s{$child_index$ = %GLOBAL%$restore_sl_idx$:s}
+		:i endif
+	:i endif
+	:i if $ScreenElementExists$$id$ = $kinetic_sl_curtain$
+		:i $DestroyScreenElement$$id$ = $kinetic_sl_curtain$
+	:i endif
+	:i endfunction
+]
+
+Script KineticSetlist_SetRowQueueBadge [
+	:i if (%GLOBAL%$q_pos$ > %i(0))
+		:i $FormatText$$textname$ = $qb_text$%s("%n")$n$ = %GLOBAL%$q_pos$
+		:i $qb_x$ = %f(556.0)
+		:i if %GLOBAL%$row_id$.$getsingletag$$has_stars$
+			:i if (%GLOBAL%$has_stars$ = %i(1))
+				:i $qb_x$ = %f(442.0)
+			:i endif
+		:i endif
+		:i if NOT $ScreenElementExists$$id$ = :s{%GLOBAL%$row_id$$child$ = $qbadge_bg$:s}
+			:i $CreateScreenElement$:s{
+				:i $parent$ = %GLOBAL%$row_id$
+				:i $local_id$ = $qbadge_bg$
+				:i $type$ = $SpriteElement$
+				:i $Pos$ = (%vec2(1.0,0.0) * %GLOBAL%$qb_x$ + %vec2(0.0,28.0))
+				:i $dims$ = %vec2(32.0,32.0)
+				:i $just$ = :a{$center$$center$:a}
+				:i $texture$ = $white$
+				:i $rgba$ = :a{%i(245)%i(158)%i(11)%i(255):a}
+				:i $alpha$ = %f(1.0)
+				:i $z_priority$ = %i(519)
+			:i :s}
+		:i else
+			:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$row_id$$child$ = $qbadge_bg$:s}$alpha$ = %f(1.0)
+		:i endif
+		:i if NOT $ScreenElementExists$$id$ = :s{%GLOBAL%$row_id$$child$ = $qbadge_num$:s}
+			:i $CreateScreenElement$:s{
+				:i $parent$ = %GLOBAL%$row_id$
+				:i $local_id$ = $qbadge_num$
+				:i $type$ = $TextElement$
+				:i $Pos$ = (%vec2(1.0,0.0) * %GLOBAL%$qb_x$ + %vec2(0.0,29.0))
+				:i $just$ = :a{$center$$center$:a}
+				:i $font$ = $fontgrid_title_a1$
+				:i $text$ = %GLOBAL%$qb_text$
+				:i $rgba$ = :a{%i(10)%i(10)%i(16)%i(255):a}
+				:i $Scale$ = %f(0.62)
+				:i $alpha$ = %f(1.0)
+				:i $z_priority$ = %i(520)
+			:i :s}
+		:i else
+			:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$row_id$$child$ = $qbadge_num$:s}$text$ = %GLOBAL%$qb_text$$alpha$ = %f(1.0)
+		:i endif
+	:i else
+		:i if $ScreenElementExists$$id$ = :s{%GLOBAL%$row_id$$child$ = $qbadge_bg$:s}
+			:i $DestroyScreenElement$$id$ = :s{%GLOBAL%$row_id$$child$ = $qbadge_bg$:s}
+		:i endif
+		:i if $ScreenElementExists$$id$ = :s{%GLOBAL%$row_id$$child$ = $qbadge_num$:s}
+			:i $DestroyScreenElement$$id$ = :s{%GLOBAL%$row_id$$child$ = $qbadge_num$:s}
+		:i endif
+	:i endif
+	:i endfunction
+]
+
+Script KineticSetlist_HeaderMarquee [
+	:i if NOT $ScreenElementExists$$id$ = $kinetic_sl_pack_hdr$
+		:i return
+	:i endif
+	:i $GetScreenElementDims$$id$ = $kinetic_sl_pack_hdr$
+	:i if (%GLOBAL%$width$ <= %f(596.0))
+		:i return
+	:i endif
+	:i $overflow$ = (%GLOBAL%$width$ - %f(596.0) + %f(24.0))
+	:i $dur$ = (%GLOBAL%$overflow$ / %f(55.0))
+	:i if (%GLOBAL%$dur$ < %f(1.2))
+		:i $dur$ = %f(1.2)
+	:i endif
+	:i while
+		:i if NOT $ScreenElementExists$$id$ = $kinetic_sl_pack_hdr$
+			:i return
+		:i endif
+		:i $wait$%f(1.1)$seconds$
+		:i if NOT $ScreenElementExists$$id$ = $kinetic_sl_pack_hdr$
+			:i return
+		:i endif
+		:i $SetScreenElementProps$$id$ = $kinetic_sl_pack_hdr$$Pos$ = (%vec2(-1.0,0.0) * %GLOBAL%$overflow$ + %vec2(0.0,21.0))$time$ = %GLOBAL%$dur$
+		:i $wait$%GLOBAL%$dur$$seconds$
+		:i $wait$%f(0.9)$seconds$
+		:i if NOT $ScreenElementExists$$id$ = $kinetic_sl_pack_hdr$
+			:i return
+		:i endif
+		:i $SetScreenElementProps$$id$ = $kinetic_sl_pack_hdr$$Pos$ = %vec2(0.0,21.0)$time$ = %f(0.45)
+		:i $wait$%f(0.55)$seconds$
+	:i loop_to
+	:i endfunction
+]
+
+Script KineticSetlist_DrawFCMedal [
+	:i $setsearchallassetcontexts$
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$parent$
+		:i $type$ = $SpriteElement$
+		:i $Pos$ = (%vec2(1.0,0.0) * %GLOBAL%$mx$ + %vec2(0.0,1.0) * %GLOBAL%$my$)
+		:i $dims$ = %vec2(22.0,22.0)
+		:i $just$ = :a{$center$$center$:a}
+		:i $texture$ = $kinetic_fc_medal$
+		:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(255):a}
+		:i $z_priority$ = %GLOBAL%$mz$
+	:i :s}
+	:i $setsearchallassetcontexts$$Off$
+	:i endfunction
+]
+
+Script KineticSetlist_AddRow [
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $kinetic_setlist_vmenu$
+		:i $type$ = $ContainerElement$
+		:i $dims$ = %vec2(600.0,56.0)
+		:i $just$ = :a{$left$$top$:a}
+		:i $event_handlers$ = :a{
+			:i :s{$focus$$KineticSetlist_Focus$:s}
+			:i :s{$unfocus$$KineticSetlist_Unfocus$:s}
+			:i :s{$pad_choose$$KineticSetlist_QueueSong$:s}
+			:i :s{$pad_start$$KineticSetlist_Choose$:s}
+		:i :a}
+	:i :s}
+	:i $rid$ = %GLOBAL%$id$
+	:i %GLOBAL%$rid$.$settags$:s{
+		:i $song$ = %GLOBAL%$song$
+		:i $st_title$ = %GLOBAL%$st_title$
+		:i $st_artist$ = %GLOBAL%$st_artist$
+	:i :s}
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$rid$
+		:i $local_id$ = $title$
+		:i $type$ = $TextElement$
+		:i $Pos$ = %vec2(14.0,18.0)
+		:i $just$ = :a{$left$$center$:a}
+		:i $font$ = $fontgrid_title_a1$
+		:i $text$ = %GLOBAL%$st_title$
+		:i $Scale$ = %f(0.46)
+		:i $rgba$ = :a{%i(215)%i(220)%i(230)%i(180):a}
+		:i $z_priority$ = %i(517)
+	:i :s}
+	:i $lbl_id$ = %GLOBAL%$id$
+	:i $row_w$ = %f(524.0)
+	:i $has_stars$ = %i(0)
+	:i if (%GLOBAL%$best_stars$ > %i(0))
+		:i $has_stars$ = %i(1)
+		:i $row_w$ = %f(472.0)
+		:i if (%GLOBAL%$best_fc$ = %i(1))
+			:i $row_w$ = %f(444.0)
+		:i endif
+	:i endif
+	:i $is_long$ = %i(0)
+	:i $GetScreenElementDims$$id$ = %GLOBAL%$lbl_id$
+	:i if (%GLOBAL%$width$ > %GLOBAL%$row_w$)
+		:i $is_long$ = %i(1)
+		:i $KineticSetlist_TruncateLabel$$lbl_id$ = %GLOBAL%$lbl_id$$str$ = %GLOBAL%$st_title$$cur_w$ = %GLOBAL%$width$$max_w$ = %GLOBAL%$row_w$
+	:i endif
+	:i %GLOBAL%$rid$.$settags$$lbl_id$ = %GLOBAL%$lbl_id$$lbl_w$ = %GLOBAL%$row_w$$lbl_x$ = %f(14.0)$is_long$ = %GLOBAL%$is_long$$full_title$ = %GLOBAL%$st_title$$has_stars$ = %GLOBAL%$has_stars$
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$rid$
+		:i $local_id$ = $artist$
+		:i $type$ = $TextElement$
+		:i $Pos$ = %vec2(14.0,40.0)
+		:i $just$ = :a{$left$$center$:a}
+		:i $font$ = $[2e5a5f81]$
+		:i $text$ = %GLOBAL%$st_artist$
+		:i $Scale$ = %f(0.32)
+		:i $rgba$ = :a{%i(150)%i(158)%i(170)%i(180):a}
+		:i $z_priority$ = %i(517)
+	:i :s}
+	:i if (%GLOBAL%$best_stars$ > %i(0))
+		:i $draw_cnt$ = %GLOBAL%$best_stars$
+		:i if (%GLOBAL%$draw_cnt$ > %i(5))
+			:i $draw_cnt$ = %i(5)
+		:i endif
+		:i $star_rgba$ = :a{%i(148)%i(160)%i(178)%i(225):a}
+		:i if (%GLOBAL%$best_fc$ = %i(1))
+			:i $star_rgba$ = :a{%i(255)%i(215)%i(64)%i(255):a}
+		:i elseif (%GLOBAL%$draw_cnt$ >= %i(5))
+			:i $star_rgba$ = :a{%i(245)%i(158)%i(11)%i(255):a}
+		:i elseif (%GLOBAL%$draw_cnt$ >= %i(3))
+			:i $star_rgba$ = :a{%i(220)%i(226)%i(238)%i(240):a}
+		:i endif
+		:i $sx$ = %f(576.0)
+		:i $si_st$ = %i(0)
+		:i while
+			:i $CreateScreenElement$:s{
+				:i $parent$ = %GLOBAL%$rid$
+				:i $type$ = $SpriteElement$
+				:i $Pos$ = (%vec2(1.0,0.0) * %GLOBAL%$sx$ + %vec2(0.0,28.0))
+				:i $dims$ = %vec2(15.0,15.0)
+				:i $just$ = :a{$RIGHT$$center$:a}
+				:i $texture$ = $song_complete_star_perfect$
+				:i $rgba$ = %GLOBAL%$star_rgba$
+				:i $z_priority$ = %i(518)
+			:i :s}
+			:i $sx$ = (%GLOBAL%$sx$ - %f(16.0))
+			:i $si_st$ = (%GLOBAL%$si_st$ + %i(1))
+		:i loop_to %GLOBAL%$draw_cnt$
+		:i if (%GLOBAL%$best_fc$ = %i(1))
+			:i $mx$ = (%GLOBAL%$sx$ - %f(14.0))
+			:i $KineticSetlist_DrawFCMedal$$parent$ = %GLOBAL%$rid$$mx$ = %GLOBAL%$mx$$my$ = %f(28.0)$mz$ = %i(518)
+		:i endif
+	:i endif
+	:i $q_pos$ = %i(0)
+	:i if (~$kinetic_sl_queue_count$ > %i(0))
+		:i $qi$ = %i(0)
+		:i while
+			:i $q_item$ = (~$temp_quickplay_song_list$:a{%GLOBAL%$qi$:a})
+			:i if (%GLOBAL%$q_item$ = %GLOBAL%$song$)
+				:i $q_pos$ = (%GLOBAL%$qi$ + %i(1))
+			:i endif
+			:i $qi$ = (%GLOBAL%$qi$ + %i(1))
+		:i loop_to (~$kinetic_sl_queue_count$)
+	:i endif
+	:i if (%GLOBAL%$q_pos$ > %i(0))
+		:i $KineticSetlist_SetRowQueueBadge$$row_id$ = %GLOBAL%$rid$$q_pos$ = %GLOBAL%$q_pos$
+	:i endif
+	:i endfunction
+]
+
+Script KineticSetlist_PageJump [
+	:i if NOT $ScreenElementExists$$id$ = $kinetic_setlist_vmenu$
+		:i return
+	:i endif
+	:i $GetScreenElementChildren$$id$ = $kinetic_setlist_vmenu$
+	:i if NOT $GotParam$$children$
+		:i return
+	:i endif
+	:i $GetArraySize$%GLOBAL%$children$
+	:i if (%GLOBAL%$array_size$ <= %i(1))
+		:i return
+	:i endif
+	:i $cur_idx$ = %i(0)
+	:i $ci$ = %i(0)
+	:i while
+		:i $ch$ = (%GLOBAL%$children$:a{%GLOBAL%$ci$:a})
+		:i if %GLOBAL%$ch$.$getsingletag$$song$
+			:i if (%GLOBAL%$song$ = ~$kinetic_last_sl_song$)
+				:i $cur_idx$ = %GLOBAL%$ci$
+				:i continue
+			:i endif
+		:i endif
+		:i $ci$ = (%GLOBAL%$ci$ + %i(1))
+	:i loop_to %GLOBAL%$array_size$
+	:i if (%GLOBAL%$dir$ = %i(0))
+		:i if (%GLOBAL%$cur_idx$ > %i(7))
+			:i $target_idx$ = (%GLOBAL%$cur_idx$ - %i(7))
+		:i else
+			:i $target_idx$ = %i(0)
+		:i endif
+	:i else
+		:i $target_idx$ = (%GLOBAL%$cur_idx$ + %i(7))
+		:i if (%GLOBAL%$target_idx$ >= %GLOBAL%$array_size$)
+			:i $target_idx$ = (%GLOBAL%$array_size$ - %i(1))
+		:i endif
+	:i endif
+	:i if (%GLOBAL%$target_idx$ !== %GLOBAL%$cur_idx$)
+		:i $[33cd0ff2]$$up$
+		:i $LaunchEvent$$type$ = $focus$$target$ = $kinetic_setlist_vmenu$$Data$ = :s{$child_index$ = %GLOBAL%$target_idx$:s}
+	:i endif
+	:i endfunction
+]
+
+Script KineticSetlist_RenderCardDiff [
+	:i $get_quickplay_song_score$$song$ = %GLOBAL%$sprefix$$difficulty_text_nl$ = %GLOBAL%$diff_nl$$part$ = %GLOBAL%$part_nl$
+	:i $d_score$ = %GLOBAL%$Score$
+	:i $get_quickplay_song_stars$$song$ = %GLOBAL%$sprefix$$difficulty_text_nl$ = %GLOBAL%$diff_nl$$part$ = %GLOBAL%$part_nl$
+	:i $d_stars$ = %GLOBAL%$stars$
+	:i $d_fc$ = %GLOBAL%$percent100$
+	:i if (%GLOBAL%$d_score$ > %i(0))
+		:i $FormatText$$textname$ = $sc_txt$%s("%d")$d$ = %GLOBAL%$d_score$$usecommas$
+		:i $sc_rgba$ = :a{%i(255)%i(255)%i(255)%i(250):a}
+		:i if (%GLOBAL%$d_fc$ = %i(1))
+			:i $sc_rgba$ = :a{%i(255)%i(215)%i(64)%i(255):a}
+		:i endif
+		:i if $ScreenElementExists$$id$ = :s{$kinetic_setlist_marker$$child$ = %GLOBAL%$label_id$:s}
+			:i $SetScreenElementProps$$id$ = :s{$kinetic_setlist_marker$$child$ = %GLOBAL%$label_id$:s}$text$ = %GLOBAL%$sc_txt$$rgba$ = %GLOBAL%$sc_rgba$
+		:i endif
+		:i if (%GLOBAL%$d_stars$ > %i(0))
+			:i $draw_cnt$ = %GLOBAL%$d_stars$
+			:i if (%GLOBAL%$draw_cnt$ > %i(5))
+				:i $draw_cnt$ = %i(5)
+			:i endif
+			:i $s_rgba$ = :a{%i(148)%i(160)%i(178)%i(225):a}
+			:i if (%GLOBAL%$d_fc$ = %i(1))
+				:i $s_rgba$ = :a{%i(255)%i(215)%i(64)%i(255):a}
+			:i elseif (%GLOBAL%$draw_cnt$ >= %i(5))
+				:i $s_rgba$ = :a{%i(245)%i(158)%i(11)%i(255):a}
+			:i elseif (%GLOBAL%$draw_cnt$ >= %i(3))
+				:i $s_rgba$ = :a{%i(220)%i(226)%i(238)%i(240):a}
+			:i endif
+			:i $cx$ = %f(1042.0)
+			:i $ci_s$ = %i(0)
+			:i while
+				:i $CreateScreenElement$:s{
+					:i $parent$ = $sl_card_stars$
+					:i $type$ = $SpriteElement$
+					:i $Pos$ = (%vec2(1.0,0.0) * %GLOBAL%$cx$ + %vec2(0.0,1.0) * %GLOBAL%$row_y$)
+					:i $dims$ = %vec2(15.0,15.0)
+					:i $just$ = :a{$RIGHT$$center$:a}
+					:i $texture$ = $song_complete_star_perfect$
+					:i $rgba$ = %GLOBAL%$s_rgba$
+					:i $z_priority$ = %i(512)
+				:i :s}
+				:i $cx$ = (%GLOBAL%$cx$ - %f(16.0))
+				:i $ci_s$ = (%GLOBAL%$ci_s$ + %i(1))
+			:i loop_to %GLOBAL%$draw_cnt$
+			:i if (%GLOBAL%$d_fc$ = %i(1))
+				:i $cmx$ = (%GLOBAL%$cx$ - %f(14.0))
+				:i $KineticSetlist_DrawFCMedal$$parent$ = $sl_card_stars$$mx$ = %GLOBAL%$cmx$$my$ = (%GLOBAL%$row_y$ - %f(1.0))$mz$ = %i(512)
+			:i endif
+		:i endif
+	:i else
+		:i if $ScreenElementExists$$id$ = :s{$kinetic_setlist_marker$$child$ = %GLOBAL%$label_id$:s}
+			:i $SetScreenElementProps$$id$ = :s{$kinetic_setlist_marker$$child$ = %GLOBAL%$label_id$:s}$text$ = %s("--")$rgba$ = :a{%i(130)%i(138)%i(154)%i(150):a}
+		:i endif
+	:i endif
+	:i endfunction
+]
+
+Script KineticSetlist_Focus [
+	:i $obj_getid$
+	:i %GLOBAL%$ObjID$.$getsingletag$$song$
+	:i $change$$kinetic_last_sl_song$ = %GLOBAL%$song$
+	:i %GLOBAL%$ObjID$.$getsingletag$$st_title$
+	:i %GLOBAL%$ObjID$.$getsingletag$$st_artist$
+	:i if $ScreenElementExists$$id$ = $setlist_menu$
+		:i $setlist_menu$.$settags$$last_focused_song$ = %GLOBAL%$song$
+	:i endif
+	:i if $ScreenElementExists$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_title$:s}
+		:i $SetScreenElementProps$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_title$:s}$text$ = %GLOBAL%$st_title$
+	:i endif
+	:i if $ScreenElementExists$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_artist$:s}
+		:i $SetScreenElementProps$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_artist$:s}$text$ = %GLOBAL%$st_artist$
+	:i endif
+	:i if $ScreenElementExists$$id$ = $sl_card_stars$
+		:i $DestroyScreenElement$$id$ = $sl_card_stars$
+	:i endif
+	:i if $ScreenElementExists$$id$ = $kinetic_setlist_marker$
+		:i $CreateScreenElement$:s{
+			:i $parent$ = $kinetic_setlist_marker$
+			:i $id$ = $sl_card_stars$
+			:i $type$ = $ContainerElement$
+			:i $Pos$ = %vec2(0.0,0.0)
+			:i $dims$ = %vec2(1280.0,720.0)
+			:i $just$ = :a{$left$$top$:a}
+			:i $z_priority$ = %i(512)
+		:i :s}
+		:i if $StructureContains$$structure$ = ~$gh_songlist_props$%GLOBAL%$song$
+			:i $sprop$ = (~$gh_songlist_props$->%GLOBAL%$song$)
+			:i if $StructureContains$$structure$ = %GLOBAL%$sprop$$name$
+				:i $sprefix$ = (%GLOBAL%$sprop$->$name$)
+				:i $getplayerinfo$%i(1)$part$
+				:i $part_nl$ = (~$part_list_props$->%GLOBAL%$part$->$text_nl$)
+				:i $KineticSetlist_RenderCardDiff$$sprefix$ = %GLOBAL%$sprefix$$part_nl$ = %GLOBAL%$part_nl$$diff_nl$ = %s("expert")$label_id$ = $sl_sc_x$$row_y$ = %f(353.0)
+				:i $KineticSetlist_RenderCardDiff$$sprefix$ = %GLOBAL%$sprefix$$part_nl$ = %GLOBAL%$part_nl$$diff_nl$ = %s("hard")$label_id$ = $sl_sc_h$$row_y$ = %f(392.0)
+				:i $KineticSetlist_RenderCardDiff$$sprefix$ = %GLOBAL%$sprefix$$part_nl$ = %GLOBAL%$part_nl$$diff_nl$ = %s("medium")$label_id$ = $sl_sc_m$$row_y$ = %f(431.0)
+				:i $KineticSetlist_RenderCardDiff$$sprefix$ = %GLOBAL%$sprefix$$part_nl$ = %GLOBAL%$part_nl$$diff_nl$ = %s("easy")$label_id$ = $sl_sc_e$$row_y$ = %f(470.0)
+				:i $KineticSetlist_RenderCardDiff$$sprefix$ = %GLOBAL%$sprefix$$part_nl$ = %GLOBAL%$part_nl$$diff_nl$ = %s("easy_rhythm")$label_id$ = $sl_sc_b$$row_y$ = %f(509.0)
+			:i endif
+		:i endif
+	:i endif
+	:i $KineticSetlist_ApplyRowFocus$$row_id$ = %GLOBAL%$ObjID$$bg_rgba$ = :a{%i(225)%i(29)%i(72)%i(72):a}$bar_rgba$ = :a{%i(244)%i(63)%i(94)%i(255):a}
+	:i $KillSpawnedScript$${StructQBKey name = gig_posters_song_focus}$
+	:i $spawnscriptnow$$gig_posters_song_focus$$params$ = :s{$song$ = %GLOBAL%$song$:s}
+	:i endfunction
+]
+
+Script KineticSetlist_Unfocus [
+	:i $obj_getid$
+	:i $KineticSetlist_ClearRowFocus$$row_id$ = %GLOBAL%$ObjID$$idle_lbl_rgba$ = :a{%i(215)%i(220)%i(230)%i(180):a}$idle_artist_rgba$ = :a{%i(150)%i(158)%i(170)%i(180):a}
+	:i endfunction
+]
+
+Script KineticSetlist_BuildFooter [
+	:i $KineticUI_PrepareFooter$
+	:i if (~$game_mode$ = $practice$ OR ~$game_mode$ = $training$)
+		:i $add_user_control_helper$${
+			StructQBStringQs text = c18d5e76
+			StructQBKey button = green
+			StructInt z = 100000
+		}$
+		:i $add_user_control_helper$${
+			StructQBStringQs text = af4d5dd2
+			StructQBKey button = red
+			StructInt z = 100000
+		}$
+	:i else
+		:i $add_user_control_helper$${
+			StructString text = "ADD SONG"
+			StructQBKey button = green
+			StructInt z = 100000
+		}$
+		:i $add_user_control_helper$${
+			StructQBStringQs text = af4d5dd2
+			StructQBKey button = red
+			StructInt z = 100000
+		}$
+		:i if (~$kinetic_sl_queue_count$ > %i(0))
+			:i $add_user_control_helper$${
+				StructString text = "CLEAR QUEUE"
+				StructQBKey button = back
+				StructInt z = 100000
+			}$
+		:i endif
+	:i endif
+	:i $setlist_show_sort_helper_text$
+	:i $add_user_control_helper$${
+		StructString text = "NEXT PACK"
+		StructQBKey button = blue
+		StructInt z = 100000
+	}$
+	:i $add_user_control_helper$${
+		StructString text = "PREV PACK"
+		StructQBKey button = orange
+		StructInt z = 100000
+	}$
+	:i if NOT (~$game_mode$ = $practice$ OR ~$game_mode$ = $training$)
+		:i if (~$kinetic_sl_queue_count$ > %i(0))
+			:i $add_user_control_helper$${
+				StructString text = "PLAY SETLIST"
+				StructQBKey button = start
+				StructInt z = 100000
+			}$
+		:i else
+			:i $add_user_control_helper$${
+				StructString text = "PLAY SONG"
+				StructQBKey button = start
+				StructInt z = 100000
+			}$
+		:i endif
+	:i endif
+	:i $KineticUI_FinishFooter$
+	:i endfunction
+]
+
+Script KineticSetlist_RefreshBadges [
+	:i if NOT $ScreenElementExists$$id$ = $kinetic_setlist_vmenu$
+		:i return
+	:i endif
+	:i if $GetScreenElementChildren$$id$ = $kinetic_setlist_vmenu$
+		:i $GetArraySize$%GLOBAL%$children$
+		:i if (%GLOBAL%$array_size$ > %i(0))
+			:i $q_cnt$ = (~$kinetic_sl_queue_count$)
+			:i $ci$ = %i(0)
+			:i while
+				:i $rc$ = (%GLOBAL%$children$:a{%GLOBAL%$ci$:a})
+				:i $q_pos$ = %i(0)
+				:i if (%GLOBAL%$q_cnt$ > %i(0))
+					:i if %GLOBAL%$rc$.$getsingletag$$song$
+						:i $qi$ = %i(0)
+						:i while
+							:i $q_item$ = (~$temp_quickplay_song_list$:a{%GLOBAL%$qi$:a})
+							:i if (%GLOBAL%$q_item$ = %GLOBAL%$song$)
+								:i $q_pos$ = (%GLOBAL%$qi$ + %i(1))
+							:i endif
+							:i $qi$ = (%GLOBAL%$qi$ + %i(1))
+						:i loop_to %GLOBAL%$q_cnt$
+					:i endif
+				:i endif
+				:i $KineticSetlist_SetRowQueueBadge$$row_id$ = %GLOBAL%$rc$$q_pos$ = %GLOBAL%$q_pos$
+				:i $ci$ = (%GLOBAL%$ci$ + %i(1))
+			:i loop_to %GLOBAL%$array_size$
+		:i endif
+	:i endif
+	:i endfunction
+]
+
+Script KineticSetlist_QueueSong [
+	:i if (~$game_mode$ = $practice$ OR ~$game_mode$ = $training$)
+		:i $KineticSetlist_Choose$$device_num$ = %GLOBAL%$device_num$
+		:i return
+	:i endif
+	:i $obj_getid$
+	:i %GLOBAL%$ObjID$.$getsingletag$$song$
+	:i $q_idx$ = (~$kinetic_sl_queue_count$)
+	:i $q_max$ = (~$[9e320007]$)
+	:i if (%GLOBAL%$q_idx$ = %i(0))
+		:i $reset_temp_quickplay_song_list$
+	:i else
+		:i $found_idx$ = %i(999)
+		:i $qi$ = %i(0)
+		:i while
+			:i $q_item$ = (~$temp_quickplay_song_list$:a{%GLOBAL%$qi$:a})
+			:i if (%GLOBAL%$q_item$ = %GLOBAL%$song$)
+				:i $found_idx$ = %GLOBAL%$qi$
+			:i endif
+			:i $qi$ = (%GLOBAL%$qi$ + %i(1))
+		:i loop_to %GLOBAL%$q_idx$
+		:i if (%GLOBAL%$found_idx$ < %GLOBAL%$q_idx$)
+			:i $si$ = %GLOBAL%$found_idx$
+			:i $last_slot$ = (%GLOBAL%$q_idx$ - %i(1))
+			:i while
+				:i if (%GLOBAL%$si$ < %GLOBAL%$last_slot$)
+					:i $next_i$ = (%GLOBAL%$si$ + %i(1))
+					:i $next_val$ = (~$temp_quickplay_song_list$:a{%GLOBAL%$next_i$:a})
+					:i $SetArrayElement$$arrayName$ = $temp_quickplay_song_list$$globalarray$$index$ = %GLOBAL%$si$$newValue$ = %GLOBAL%$next_val$
+				:i endif
+				:i $si$ = (%GLOBAL%$si$ + %i(1))
+			:i loop_to %GLOBAL%$q_idx$
+			:i $SetArrayElement$$arrayName$ = $temp_quickplay_song_list$$globalarray$$index$ = %GLOBAL%$last_slot$$newValue$ = $null$
+			:i $change$$kinetic_sl_queue_count$ = %GLOBAL%$last_slot$
+			:i $set_num_songs_in_quickplay_list$
+			:i $SoundEvent$${StructQBKey event = generic_menu_back_sfx}$
+			:i $KineticSetlist_RefreshBadges$
+			:i if $ScreenElementExists$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_count$:s}
+				:i if (%GLOBAL%$last_slot$ > %i(0))
+					:i $FormatText$$textname$ = $q_str$%s("QUEUE %q/%m  -  START PLAY  -  BACK CLEAR")$q$ = %GLOBAL%$last_slot$$m$ = %GLOBAL%$q_max$
+				:i else
+					:i $FormatText$$textname$ = $q_str$%s("QUEUE 0/%m")$m$ = %GLOBAL%$q_max$
+				:i endif
+				:i $SetScreenElementProps$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_count$:s}$text$ = %GLOBAL%$q_str$
+			:i endif
+			:i $KineticSetlist_BuildFooter$
+			:i return
+		:i endif
+	:i endif
+	:i if (%GLOBAL%$q_idx$ >= %GLOBAL%$q_max$)
+		:i $SoundEvent$${StructQBKey event = generic_menu_back_sfx}$
+		:i return
+	:i endif
+	:i $SetArrayElement$$arrayName$ = $temp_quickplay_song_list$$globalarray$$index$ = %GLOBAL%$q_idx$$newValue$ = %GLOBAL%$song$
+	:i $q_idx$ = (%GLOBAL%$q_idx$ + %i(1))
+	:i $change$$kinetic_sl_queue_count$ = %GLOBAL%$q_idx$
+	:i $set_num_songs_in_quickplay_list$
+	:i $SoundEvent$${StructQBKey event = ui_sfx_select}$
+	:i $KineticSetlist_SetRowQueueBadge$$row_id$ = %GLOBAL%$ObjID$$q_pos$ = %GLOBAL%$q_idx$
+	:i if $ScreenElementExists$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_count$:s}
+		:i $FormatText$$textname$ = $q_str$%s("QUEUE %q/%m  -  START PLAY  -  BACK CLEAR")$q$ = %GLOBAL%$q_idx$$m$ = %GLOBAL%$q_max$
+		:i $SetScreenElementProps$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_count$:s}$text$ = %GLOBAL%$q_str$
+	:i endif
+	:i $KineticSetlist_BuildFooter$
+	:i endfunction
+]
+
+Script KineticSetlist_ClearQueue [
+	:i if (~$kinetic_sl_queue_count$ > %i(0))
+		:i $reset_temp_quickplay_song_list$
+		:i $change$${StructInt kinetic_sl_queue_count = 0}$
+		:i $set_num_songs_in_quickplay_list$
+		:i $SoundEvent$${StructQBKey event = generic_menu_back_sfx}$
+		:i if $ScreenElementExists$$id$ = $kinetic_setlist_vmenu$
+			:i if $GetScreenElementChildren$$id$ = $kinetic_setlist_vmenu$
+				:i $GetArraySize$%GLOBAL%$children$
+				:i if (%GLOBAL%$array_size$ > %i(0))
+					:i $ci$ = %i(0)
+					:i while
+						:i $rc$ = (%GLOBAL%$children$:a{%GLOBAL%$ci$:a})
+						:i $KineticSetlist_SetRowQueueBadge$$row_id$ = %GLOBAL%$rc$$q_pos$ = %i(0)
+						:i $ci$ = (%GLOBAL%$ci$ + %i(1))
+					:i loop_to %GLOBAL%$array_size$
+				:i endif
+			:i endif
+		:i endif
+		:i if $ScreenElementExists$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_count$:s}
+			:i $FormatText$$textname$ = $q_clr$%s("QUEUE 0/%m")$m$ = (~$[9e320007]$)
+			:i $SetScreenElementProps$$id$ = :s{$kinetic_setlist_marker$$child$ = $sl_count$:s}$text$ = %GLOBAL%$q_clr$
+		:i endif
+		:i $KineticSetlist_BuildFooter$
+	:i endif
+	:i endfunction
+]
+
+Script KineticSetlist_Back [
+	:i if $GlobalExists$$name$ = $custom_folder_index_ready$
+		:i if $GlobalExists$$name$ = $custom_folder_nodes$
+			:i if $GlobalExists$$name$ = $cfb_current_folder$
+				:i $GetArraySize$~$[89ed5a6c]$
+				:i if (%GLOBAL%$array_size$ > %i(0))
+					:i $chk_cat$ = (~$[89ed5a6c]$:a{~$[a53a708a]$:a})
+					:i if $StructureContains$$structure$ = %GLOBAL%$chk_cat$$id$
+						:i if ((%GLOBAL%$chk_cat$->$id$) = $[3fce3623]$)
+							:i $cur_fid$ = (~$cfb_current_folder$)
+							:i if $StructureContains$$structure$ = ~$custom_folder_nodes$%GLOBAL%$cur_fid$
+								:i $fnode$ = (~$custom_folder_nodes$->%GLOBAL%$cur_fid$)
+								:i $fpar$ = (%GLOBAL%$fnode$->$parent$)
+								:i if NOT (%GLOBAL%$fpar$ = $None$)
+									:i $SoundEvent$${StructQBKey event = generic_menu_back_sfx}$
+									:i $change$$cfb_current_folder$ = %GLOBAL%$fpar$
+									:i $change$$cfb_current_page$ = %i(0)
+									:i $KineticSetlist_Build$
+									:i return
+								:i endif
+							:i endif
+						:i endif
+					:i endif
+				:i endif
+			:i endif
+		:i endif
+	:i endif
+	:i $ui_setlist_go_back$
+	:i endfunction
+]
+
+Script KineticSetlist_Choose [
+	:i $KillSpawnedScript$${StructQBKey name = KineticSetlist_MarqueeLoop}$
+	:i $obj_getid$
+	:i $q_cnt$ = (~$kinetic_sl_queue_count$)
+	:i if (%GLOBAL%$q_cnt$ > %i(0))
+		:i if NOT (~$game_mode$ = $practice$ OR ~$game_mode$ = $training$)
+			:i if $ScreenElementExists$$id$ = $kinetic_setlist_vmenu$
+				:i $kinetic_setlist_vmenu$.$se_setprops$$block_events$
+			:i endif
+			:i $set_num_songs_in_quickplay_list$
+			:i $ui_setlist_compact_and_continue$$device_num$ = %GLOBAL%$device_num$
+			:i return
+		:i endif
+	:i endif
+	:i if NOT %GLOBAL%$ObjID$.$getsingletag$$song$
+		:i return
+	:i endif
+	:i if $ScreenElementExists$$id$ = $kinetic_setlist_vmenu$
+		:i $kinetic_setlist_vmenu$.$se_setprops$$block_events$
+	:i endif
+	:i $reset_temp_quickplay_song_list$
+	:i $SetArrayElement$$arrayName$ = $temp_quickplay_song_list$$globalarray$$index$ = %i(0)$newValue$ = %GLOBAL%$song$
+	:i $set_num_songs_in_quickplay_list$
+	:i $ui_setlist_continue$$song$ = %GLOBAL%$song$$device_num$ = %GLOBAL%$device_num$
+	:i endfunction
+]
+
+Script KineticQPO_Skin [
+	:i if NOT $ScreenElementExists$$id$ = $[c5197c46]$
+		:i return
+	:i endif
+	:i $printf$%s("[KineticUI] Skinning Pre-Song Quickplay Options modal...")
+	:i $CreateScreenElement$:s{
+		:i $parent$ = $[c5197c46]$
+		:i $local_id$ = $kinetic_qpo_skin$
+		:i $type$ = $ContainerElement$
+		:i $Pos$ = %vec2(0.0,0.0)
+		:i $dims$ = %vec2(1.0,1.0)
+	:i :s}
+
+	:i if $ScreenElementExists$$id$ = $[018e319c]$
+		:i $[018e319c]$.$se_setprops$$rgba$ = :a{%i(6)%i(6)%i(10)%i(195):a}
+	:i endif
+
+	:i if $ScreenElementExists$$id$ = $[232b4bac]$
+		:i $[232b4bac]$.$se_setprops$:s{
+			:i $texture$ = $white$
+			:i $dims$ = %vec2(680.0,520.0)
+			:i $rgba$ = :a{%i(11)%i(11)%i(16)%i(248):a}
+		:i :s}
+		:i $CreateScreenElement$:s{
+			:i $parent$ = $[232b4bac]$
+			:i $type$ = $SpriteElement$
+			:i $pos_anchor$ = :a{$left$$top$:a}
+			:i $just$ = :a{$left$$top$:a}
+			:i $Pos$ = %vec2(-1.0,-1.0)
+			:i $dims$ = %vec2(682.0,522.0)
+			:i $texture$ = $white$
+			:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(42):a}
+			:i $z_priority$ = %i(107999)
+		:i :s}
+		:i $CreateScreenElement$:s{
+			:i $parent$ = $[232b4bac]$
+			:i $type$ = $SpriteElement$
+			:i $pos_anchor$ = :a{$left$$top$:a}
+			:i $just$ = :a{$left$$top$:a}
+			:i $Pos$ = %vec2(-1.0,-1.0)
+			:i $dims$ = %vec2(548.0,4.0)
+			:i $texture$ = $white$
+			:i $rgba$ = :a{%i(244)%i(63)%i(94)%i(255):a}
+			:i $z_priority$ = %i(108002)
+		:i :s}
+		:i $CreateScreenElement$:s{
+			:i $parent$ = $[232b4bac]$
+			:i $type$ = $SpriteElement$
+			:i $pos_anchor$ = :a{$left$$top$:a}
+			:i $just$ = :a{$left$$top$:a}
+			:i $Pos$ = %vec2(547.0,-1.0)
+			:i $dims$ = %vec2(134.0,4.0)
+			:i $texture$ = $white$
+			:i $rgba$ = :a{%i(245)%i(158)%i(11)%i(255):a}
+			:i $z_priority$ = %i(108002)
+		:i :s}
+		:i $CreateScreenElement$:s{
+			:i $parent$ = $[232b4bac]$
+			:i $type$ = $SpriteElement$
+			:i $pos_anchor$ = :a{$left$$top$:a}
+			:i $just$ = :a{$left$$top$:a}
+			:i $Pos$ = %vec2(46.0,86.0)
+			:i $dims$ = %vec2(210.0,3.0)
+			:i $texture$ = $white$
+			:i $rgba$ = :a{%i(244)%i(63)%i(94)%i(255):a}
+			:i $z_priority$ = %i(108002)
+		:i :s}
+		:i $CreateScreenElement$:s{
+			:i $parent$ = $[232b4bac]$
+			:i $type$ = $SpriteElement$
+			:i $pos_anchor$ = :a{$left$$top$:a}
+			:i $just$ = :a{$left$$top$:a}
+			:i $Pos$ = %vec2(260.0,86.0)
+			:i $dims$ = %vec2(66.0,3.0)
+			:i $texture$ = $white$
+			:i $rgba$ = :a{%i(245)%i(158)%i(11)%i(240):a}
+			:i $z_priority$ = %i(108002)
+		:i :s}
+	:i endif
+
+	:i if $ScreenElementExists$$id$ = $[3d04a8f5]$
+		:i $[3d04a8f5]$.$se_setprops$:s{
+			:i $texture$ = $white$
+			:i $rgba$ = :a{%i(0)%i(0)%i(0)%i(0):a}
+			:i $dims$ = %vec2(588.0,56.0)
+			:i $Pos$ = %vec2(0.0,52.0)
+		:i :s}
+	:i endif
+
+	:i if $ScreenElementExists$$id$ = $[eb2fcd4c]$
+		:i $[eb2fcd4c]$.$se_setprops$:s{
+			:i $text$ = %s("SONG OPTIONS")
+			:i $font$ = $fontgrid_title_a1$
+			:i $Pos$ = %vec2(0.0,0.0)
+			:i $dims$ = %vec2(588.0,46.0)
+			:i $just$ = :a{$left$$center$:a}
+			:i $internal_just$ = :a{$left$$center$:a}
+			:i $pos_anchor$ = :a{$left$$center$:a}
+			:i $internal_scale$ = %vec2(0.82,0.82)
+			:i $fit_width$ = $scale each line if larger$
+			:i $fit_height$ = $scale down if larger$
+			:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(255):a}
+		:i :s}
+	:i endif
+
+	:i if $ScreenElementExists$$id$ = $[dba09e2b]$
+		:i $[dba09e2b]$.$se_setprops$:s{
+			:i $texture$ = $white$
+			:i $dims$ = %vec2(588.0,1.0)
+			:i $Pos$ = %vec2(0.0,122.0)
+			:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(42):a}
+		:i :s}
+	:i endif
+
+	:i if $ScreenElementExists$$id$ = $[2c5cc239]$
+		:i $[2c5cc239]$.$se_setprops$:s{
+			:i $Pos$ = %vec2(0.0,186.0)
+			:i $dims$ = %vec2(588.0,96.0)
+			:i $internal_just$ = :a{$left$$center$:a}
+			:i $internal_scale$ = %vec2(0.36,0.36)
+			:i $rgba$ = :a{%i(205)%i(210)%i(220)%i(230):a}
+		:i :s}
+	:i endif
+
+	:i if $ScreenElementExists$$id$ = $[306b54e9]$
+		:i $[306b54e9]$.$se_setprops$:s{
+			:i $Pos$ = %vec2(46.0,108.0)
+			:i $dims$ = %vec2(588.0,260.0)
+		:i :s}
+	:i endif
+	:i if $ScreenElementExists$$id$ = $[09ef61a9]$
+		:i $[09ef61a9]$.$se_setprops$:s{
+			:i $dims$ = %vec2(588.0,260.0)
+		:i :s}
+	:i endif
+
+	:i $KineticQPO_SkinRow$$option$ = %s("venue")
+	:i $KineticQPO_SkinRow$$option$ = %s("difficulty")
+	:i $KineticQPO_SkinRow$$option$ = %s("encore")
+	:i $KineticQPO_SkinRow$$option$ = %s("ghmvo")
+	:i $KineticQPO_SkinRow$$option$ = %s("autoplay")
+	:i $KineticQPO_SkinRow$$option$ = %s("nofail")
+
+	:i if $ScreenElementExists$$id$ = $[09ef61a9]$
+		:i $LaunchEvent$$type$ = $unfocus$$target$ = $[09ef61a9]$
+		:i $LaunchEvent$$type$ = $focus$$target$ = $[09ef61a9]$$Data$ = :s{$child_index$ = %i(0):s}
+	:i endif
+	:i endfunction
+]
+
+Script KineticQPO_SkinRow [
+	:i $FormatText$$checksumname$ = $cid$%s("qpo_%g_container")$g$ = %GLOBAL%$option$
+	:i if NOT $ScreenElementExists$$id$ = %GLOBAL%$cid$
+		:i return
+	:i endif
+	:i $FormatText$$checksumname$ = $id_bg$%s("qpo_%g_bg")$g$ = %GLOBAL%$option$
+	:i $FormatText$$checksumname$ = $id_text$%s("qpo_%g_text")$g$ = %GLOBAL%$option$
+	:i $FormatText$$checksumname$ = $id_val$%s("qpo_%g_text_r")$g$ = %GLOBAL%$option$
+	:i $FormatText$$checksumname$ = $choose_script$%s("qpo_%g_choose")$g$ = %GLOBAL%$option$
+	:i if NOT $ScriptExists$%GLOBAL%$choose_script$
+		:i $choose_script$ = $[dee2bc25]$
+	:i endif
+
+	:i %GLOBAL%$cid$.$se_setprops$:s{
+		:i $dims$ = %vec2(572.0,42.0)
+		:i $event_handlers$ = :a{
+			:i :s{$focus$$KineticQPO_Focus$$params$ = :s{$option$ = %GLOBAL%$option$:s}:s}
+			:i :s{$unfocus$$KineticQPO_Unfocus$$params$ = :s{$option$ = %GLOBAL%$option$:s}:s}
+			:i :s{$pad_choose$%GLOBAL%$choose_script$$params$ = :s{$option$ = %GLOBAL%$option$:s}:s}
+		:i :a}
+		:i $replace_handlers$
+	:i :s}
+
+	:i if $ScreenElementExists$$id$ = %GLOBAL%$id_bg$
+		:i %GLOBAL%$id_bg$.$se_setprops$:s{
+			:i $texture$ = $white$
+			:i $dims$ = %vec2(588.0,36.0)
+			:i $Pos$ = %vec2(8.0,0.0)
+			:i $rgba$ = :a{%i(225)%i(29)%i(72)%i(92):a}
+			:i $alpha$ = %f(0.0)
+			:i $z_priority$ = %i(108005)
+		:i :s}
+	:i endif
+
+	:i $CreateScreenElement$:s{
+		:i $parent$ = %GLOBAL%$cid$
+		:i $local_id$ = $kbar$
+		:i $type$ = $SpriteElement$
+		:i $pos_anchor$ = :a{$left$$center$:a}
+		:i $just$ = :a{$left$$center$:a}
+		:i $Pos$ = %vec2(0.0,0.0)
+		:i $dims$ = %vec2(5.0,36.0)
+		:i $texture$ = $white$
+		:i $rgba$ = :a{%i(244)%i(63)%i(94)%i(255):a}
+		:i $rot_angle$ = %f(6.0)
+		:i $alpha$ = %f(0.0)
+		:i $z_priority$ = %i(108007)
+	:i :s}
+
+	:i if $ScreenElementExists$$id$ = %GLOBAL%$id_text$
+		:i %GLOBAL%$id_text$.$se_setprops$:s{
+			:i $font$ = $fontgrid_title_a1$
+			:i $Pos$ = %vec2(18.0,0.0)
+			:i $dims$ = %vec2(270.0,32.0)
+			:i $internal_scale$ = %vec2(0.56,0.56)
+			:i $fit_width$ = $scale each line if larger$
+			:i $fit_height$ = $scale down if larger$
+			:i $rgba$ = :a{%i(215)%i(220)%i(230)%i(185):a}
+			:i $z_priority$ = %i(108008)
+		:i :s}
+	:i endif
+
+	:i if $ScreenElementExists$$id$ = %GLOBAL%$id_val$
+		:i %GLOBAL%$id_val$.$se_setprops$:s{
+			:i $font$ = $[2e5a5f81]$
+			:i $Pos$ = %vec2(0.0,0.0)
+			:i $dims$ = %vec2(256.0,28.0)
+			:i $internal_scale$ = %vec2(0.42,0.42)
+			:i $fit_width$ = $scale each line if larger$
+			:i $fit_height$ = $scale down if larger$
+			:i $rgba$ = :a{%i(205)%i(210)%i(220)%i(210):a}
+			:i $z_priority$ = %i(108008)
+		:i :s}
+	:i endif
+	:i endfunction
+]
+
+Script KineticQPO_Focus [
+	:i $FormatText$$checksumname$ = $option_id$%s("%g")$g$ = %GLOBAL%$option$
+	:i $FormatText$$checksumname$ = $cid$%s("qpo_%g_container")$g$ = %GLOBAL%$option$
+	:i $FormatText$$checksumname$ = $id_text$%s("qpo_%g_text")$g$ = %GLOBAL%$option$
+	:i $FormatText$$checksumname$ = $id_val$%s("qpo_%g_text_r")$g$ = %GLOBAL%$option$
+	:i $FormatText$$checksumname$ = $id_bg$%s("qpo_%g_bg")$g$ = %GLOBAL%$option$
+
+	:i if $ScreenElementExists$$id$ = %GLOBAL%$id_bg$
+		:i %GLOBAL%$id_bg$.$se_setprops$$alpha$ = %f(1.0)$time$ = %f(0.10)
+	:i endif
+	:i if $ScreenElementExists$$id$ = :s{%GLOBAL%$cid$$child$ = $kbar$:s}
+		:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$cid$$child$ = $kbar$:s}$alpha$ = %f(1.0)$time$ = %f(0.10)
+	:i endif
+	:i if $ScreenElementExists$$id$ = %GLOBAL%$id_text$
+		:i %GLOBAL%$id_text$.$se_setprops$$Pos$ = %vec2(26.0,0.0)$rgba$ = :a{%i(255)%i(255)%i(255)%i(255):a}$time$ = %f(0.10)
+	:i endif
+	:i if $ScreenElementExists$$id$ = %GLOBAL%$id_val$
+		:i %GLOBAL%$id_val$.$se_setprops$$rgba$ = :a{%i(251)%i(191)%i(36)%i(255):a}$time$ = %f(0.10)
+	:i endif
+
+	:i if $StructureContains$$structure$ = ~$[e787fd12]$%GLOBAL%$option_id$
+		:i $option_struct$ = (~$[e787fd12]$->%GLOBAL%$option_id$)
+		:i if $ScreenElementExists$$id$ = $[2c5cc239]$
+			:i $[2c5cc239]$.$se_setprops$$text$ = (%GLOBAL%$option_struct$->$description$)
+		:i endif
+	:i endif
+	:i endfunction
+]
+
+Script KineticQPO_Unfocus [
+	:i $FormatText$$checksumname$ = $cid$%s("qpo_%g_container")$g$ = %GLOBAL%$option$
+	:i $FormatText$$checksumname$ = $id_text$%s("qpo_%g_text")$g$ = %GLOBAL%$option$
+	:i $FormatText$$checksumname$ = $id_val$%s("qpo_%g_text_r")$g$ = %GLOBAL%$option$
+	:i $FormatText$$checksumname$ = $id_bg$%s("qpo_%g_bg")$g$ = %GLOBAL%$option$
+
+	:i if $ScreenElementExists$$id$ = %GLOBAL%$id_bg$
+		:i %GLOBAL%$id_bg$.$se_setprops$$alpha$ = %f(0.0)$time$ = %f(0.08)
+	:i endif
+	:i if $ScreenElementExists$$id$ = :s{%GLOBAL%$cid$$child$ = $kbar$:s}
+		:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$cid$$child$ = $kbar$:s}$alpha$ = %f(0.0)$time$ = %f(0.08)
+	:i endif
+	:i if $ScreenElementExists$$id$ = %GLOBAL%$id_text$
+		:i %GLOBAL%$id_text$.$se_setprops$$Pos$ = %vec2(18.0,0.0)$rgba$ = :a{%i(215)%i(220)%i(230)%i(185):a}$time$ = %f(0.08)
+	:i endif
+	:i if $ScreenElementExists$$id$ = %GLOBAL%$id_val$
+		:i %GLOBAL%$id_val$.$se_setprops$$rgba$ = :a{%i(205)%i(210)%i(220)%i(210):a}$time$ = %f(0.08)
+	:i endif
+	:i endfunction
+]
+
+Script 0x57fcebb1 [
+	:i $KineticQPO_Focus$$option$ = %GLOBAL%$option$
+	:i endfunction
+]
+
+Script 0x274a90cd [
+	:i $KineticQPO_Unfocus$$option$ = %GLOBAL%$option$
+	:i endfunction
+]
+
+Script KineticPopups_CleanNode [
+	${
+		StructInt depth = 0
+		StructQBKey skip_id = None
+		StructQBKey skip_skin = None
+	}$
+	:i if (%GLOBAL%$depth$ > %i(6))
+		:i return
+	:i endif
+	:i if NOT $ScreenElementExists$$id$ = %GLOBAL%$node$
+		:i return
+	:i endif
+	:i if (%GLOBAL%$node$ = %GLOBAL%$skip_id$)
+		:i return
+	:i endif
+	:i if (%GLOBAL%$node$ = %GLOBAL%$skip_skin$)
+		:i return
+	:i endif
+	:i %GLOBAL%$node$.$se_getprops$
+	:i if $GotParam$$texture$
+		:i %GLOBAL%$node$.$se_setprops$$alpha$ = %f(0.0)
+	:i else
+		:i %GLOBAL%$node$.$se_setprops$$rot_angle$ = %f(0.0)$z_priority$ = %i(565)$rgba$ = :a{%i(236)%i(240)%i(248)%i(255):a}
+	:i endif
+	:i $GetScreenElementChildren$$id$ = %GLOBAL%$node$
+	:i if $GotParam$$children$
+		:i $GetArraySize$%GLOBAL%$children$
+		:i if (%GLOBAL%$array_size$ > %i(0))
+			:i $next_depth$ = (%GLOBAL%$depth$ + %i(1))
+			:i $ci$ = %i(0)
+			:i while
+				:i $child_id$ = (%GLOBAL%$children$:a{%GLOBAL%$ci$:a})
+				:i $KineticPopups_CleanNode$$node$ = %GLOBAL%$child_id$$depth$ = %GLOBAL%$next_depth$$skip_id$ = %GLOBAL%$skip_id$$skip_skin$ = %GLOBAL%$skip_skin$
+				:i $ci$ = (%GLOBAL%$ci$ + %i(1))
+			:i loop_to %GLOBAL%$array_size$
+		:i endif
+	:i endif
+	:i endfunction
+]
+
+
+
+
+
+Script create_popup_warning_text [
+	${StructQBStringQs Title = aa163738}$
+	:i if (~$[14710f34]$ = $kinetic_slash$)
+		:i if $ScreenElementExists$$id$ = $PopupElement$
+			:i $PopupElement$.$setprops$:s{
+				:i $PopupTitle_text$ = %s("")
+				:i $PopupBody_text$ = %s("")
+				:i $dlog_fail_song_title_text$ = %s("")
+				:i $dlog_fail_song_percent_text$ = %s("")
+				:i $dlog_fail_song_difficulty_text$ = %s("")
+				:i $dlog_fail_song_percent_prac_text$ = %s("")
+				:i $dlog_fail_song_difficulty_prac_text$ = %s("")
+				:i $dlog_fail_song_info_alpha$ = %i(0)
+				:i $dlog_fail_song_info_prac_alpha$ = %i(0)
+			:i :s}
+			:i $CreateScreenElement$:s{
+				:i $parent$ = $PopupElement$
+				:i $local_id$ = $kinetic_popup_skin$
+				:i $type$ = $ContainerElement$
+				:i $Pos$ = %vec2(0.0,0.0)
+				:i $dims$ = %vec2(1280.0,720.0)
+				:i $just$ = :a{$left$$top$:a}
+				:i $z_priority$ = %i(504)
+			:i :s}
+			:i $kps$ = %GLOBAL%$id$
+			:i $GetScreenElementChildren$$id$ = $PopupElement$
+			:i if $GotParam$$children$
+				:i $GetArraySize$%GLOBAL%$children$
+				:i if (%GLOBAL%$array_size$ > %i(0))
+					:i $ki$ = %i(0)
+					:i while
+						:i $kc$ = (%GLOBAL%$children$:a{%GLOBAL%$ki$:a})
+						:i if (%GLOBAL%$kc$ !== %GLOBAL%$kps$)
+							:i $KineticPopups_CleanNode$$node$ = %GLOBAL%$kc$$depth$ = %i(0)$skip_id$ = $pu_warning_vmenu$$skip_skin$ = %GLOBAL%$kps$
+						:i endif
+						:i $ki$ = (%GLOBAL%$ki$ + %i(1))
+					:i loop_to %GLOBAL%$array_size$
+				:i endif
+			:i endif
+			:i $CreateScreenElement$:s{
+				:i $parent$ = %GLOBAL%$kps$
+				:i $type$ = $SpriteElement$
+				:i $Pos$ = %vec2(0.0,0.0)
+				:i $dims$ = %vec2(1280.0,720.0)
+				:i $just$ = :a{$left$$top$:a}
+				:i $texture$ = $white$
+				:i $rgba$ = :a{%i(6)%i(6)%i(10)%i(205):a}
+				:i $z_priority$ = %i(505)
+			:i :s}
+			:i $CreateScreenElement$:s{
+				:i $parent$ = %GLOBAL%$kps$
+				:i $type$ = $SpriteElement$
+				:i $Pos$ = %vec2(0.0,636.0)
+				:i $dims$ = %vec2(1280.0,1.0)
+				:i $just$ = :a{$left$$top$:a}
+				:i $texture$ = $white$
+				:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(36):a}
+				:i $z_priority$ = %i(507)
+			:i :s}
+			:i $CreateScreenElement$:s{
+				:i $parent$ = %GLOBAL%$kps$
+				:i $type$ = $SpriteElement$
+				:i $Pos$ = %vec2(0.0,637.0)
+				:i $dims$ = %vec2(1280.0,83.0)
+				:i $just$ = :a{$left$$top$:a}
+				:i $texture$ = $white$
+				:i $rgba$ = :a{%i(10)%i(10)%i(16)%i(230):a}
+				:i $z_priority$ = %i(506)
+			:i :s}
+			:i $CreateScreenElement$:s{
+				:i $parent$ = %GLOBAL%$kps$
+				:i $type$ = $SpriteElement$
+				:i $Pos$ = %vec2(269.0,107.0)
+				:i $dims$ = %vec2(742.0,482.0)
+				:i $just$ = :a{$left$$top$:a}
+				:i $texture$ = $white$
+				:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(34):a}
+				:i $z_priority$ = %i(507)
+			:i :s}
+			:i $CreateScreenElement$:s{
+				:i $parent$ = %GLOBAL%$kps$
+				:i $type$ = $SpriteElement$
+				:i $Pos$ = %vec2(270.0,108.0)
+				:i $dims$ = %vec2(740.0,480.0)
+				:i $just$ = :a{$left$$top$:a}
+				:i $texture$ = $white$
+				:i $rgba$ = :a{%i(11)%i(11)%i(17)%i(248):a}
+				:i $z_priority$ = %i(508)
+			:i :s}
+			:i $CreateScreenElement$:s{
+				:i $parent$ = %GLOBAL%$kps$
+				:i $type$ = $SpriteElement$
+				:i $Pos$ = %vec2(270.0,108.0)
+				:i $dims$ = %vec2(740.0,92.0)
+				:i $just$ = :a{$left$$top$:a}
+				:i $texture$ = $white$
+				:i $rgba$ = :a{%i(244)%i(63)%i(94)%i(22):a}
+				:i $z_priority$ = %i(509)
+			:i :s}
+			:i $CreateScreenElement$:s{
+				:i $parent$ = %GLOBAL%$kps$
+				:i $type$ = $SpriteElement$
+				:i $Pos$ = %vec2(270.0,108.0)
+				:i $dims$ = %vec2(506.0,5.0)
+				:i $just$ = :a{$left$$top$:a}
+				:i $texture$ = $white$
+				:i $rgba$ = :a{%i(244)%i(63)%i(94)%i(255):a}
+				:i $z_priority$ = %i(511)
+			:i :s}
+			:i $CreateScreenElement$:s{
+				:i $parent$ = %GLOBAL%$kps$
+				:i $type$ = $SpriteElement$
+				:i $Pos$ = %vec2(780.0,108.0)
+				:i $dims$ = %vec2(230.0,5.0)
+				:i $just$ = :a{$left$$top$:a}
+				:i $texture$ = $white$
+				:i $rgba$ = :a{%i(245)%i(158)%i(11)%i(255):a}
+				:i $z_priority$ = %i(511)
+			:i :s}
+			:i $CreateScreenElement$:s{
+				:i $parent$ = %GLOBAL%$kps$
+				:i $type$ = $SpriteElement$
+				:i $Pos$ = %vec2(310.0,198.0)
+				:i $dims$ = %vec2(660.0,1.0)
+				:i $just$ = :a{$left$$top$:a}
+				:i $texture$ = $white$
+				:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(32):a}
+				:i $z_priority$ = %i(510)
+			:i :s}
+			:i $CreateScreenElement$:s{
+				:i $parent$ = %GLOBAL%$kps$
+				:i $type$ = $TextBlockElement$
+				:i $Pos$ = %vec2(640.0,154.0)
+				:i $dims$ = %vec2(640.0,46.0)
+				:i $just$ = :a{$center$$center$:a}
+				:i $internal_just$ = :a{$center$$center$:a}
+				:i $font$ = $fontgrid_title_a1$
+				:i $text$ = %GLOBAL%$Title$
+				:i $rgba$ = :a{%i(255)%i(255)%i(255)%i(255):a}
+				:i $internal_scale$ = %f(0.86)
+				:i $fit_width$ = $scale each line if larger$
+				:i $fit_height$ = $scale down if larger$
+				:i $scale_mode$ = $proportional$
+				:i $z_priority$ = %i(520)
+			:i :s}
+			:i if $GotParam$${StructQBKey textblock}$
+				:i $body_y$ = %f(280.0)
+				:i if NOT $GotParam$${StructQBKey options}$
+					:i $body_y$ = %f(340.0)
+				:i endif
+				:i $CreateScreenElement$:s{
+					:i $parent$ = %GLOBAL%$kps$
+					:i $type$ = $TextBlockElement$
+					:i $Pos$ = (%vec2(640.0,0.0) + (%vec2(0.0,1.0) * %GLOBAL%$body_y$))
+					:i $dims$ = %vec2(660.0,170.0)
+					:i $just$ = :a{$center$$center$:a}
+					:i $internal_just$ = :a{$center$$center$:a}
+					:i $font$ = $[2e5a5f81]$
+					:i $text$ = (%GLOBAL%$textblock$->$text$)
+					:i $rgba$ = :a{%i(228)%i(234)%i(244)%i(255):a}
+					:i $internal_scale$ = %f(0.58)
+					:i $fit_width$ = $wrap$
+					:i $fit_height$ = $scale down if larger$
+					:i $scale_mode$ = $proportional$
+					:i $z_priority$ = %i(520)
+				:i :s}
+			:i endif
+			:i if $GotParam$${StructQBKey fail_song_props}$
+				:i $FormatText$$textname$ = $fail_stat_line$%s("PROGRESS: %a   |   %b")$a$ = (%GLOBAL%$fail_song_props$->$percent_text$)$b$ = (%GLOBAL%$fail_song_props$->$difficulty_text$)
+				:i $CreateScreenElement$:s{
+					:i $parent$ = %GLOBAL%$kps$
+					:i $type$ = $TextBlockElement$
+					:i $Pos$ = %vec2(640.0,248.0)
+					:i $dims$ = %vec2(660.0,46.0)
+					:i $just$ = :a{$center$$center$:a}
+					:i $internal_just$ = :a{$center$$center$:a}
+					:i $font$ = $fontgrid_title_a1$
+					:i $text$ = (%GLOBAL%$fail_song_props$->$song_title$)
+					:i $rgba$ = :a{%i(245)%i(158)%i(11)%i(255):a}
+					:i $internal_scale$ = %f(0.82)
+					:i $fit_width$ = $scale each line if larger$
+					:i $fit_height$ = $scale down if larger$
+					:i $scale_mode$ = $proportional$
+					:i $z_priority$ = %i(520)
+				:i :s}
+				:i $CreateScreenElement$:s{
+					:i $parent$ = %GLOBAL%$kps$
+					:i $type$ = $TextBlockElement$
+					:i $Pos$ = %vec2(640.0,300.0)
+					:i $dims$ = %vec2(660.0,34.0)
+					:i $just$ = :a{$center$$center$:a}
+					:i $internal_just$ = :a{$center$$center$:a}
+					:i $font$ = $[2e5a5f81]$
+					:i $text$ = %GLOBAL%$fail_stat_line$
+					:i $rgba$ = :a{%i(228)%i(234)%i(244)%i(255):a}
+					:i $internal_scale$ = %f(0.58)
+					:i $fit_width$ = $scale each line if larger$
+					:i $fit_height$ = $scale down if larger$
+					:i $scale_mode$ = $proportional$
+					:i $z_priority$ = %i(520)
+				:i :s}
+			:i endif
+			:i if $GotParam$${StructQBKey fail_song_props_prac}$
+				:i $FormatText$$textname$ = $prac_stat_line$%s("PROGRESS: %a")$a$ = (%GLOBAL%$fail_song_props_prac$->$percent_text$)
+				:i $CreateScreenElement$:s{
+					:i $parent$ = %GLOBAL%$kps$
+					:i $type$ = $TextBlockElement$
+					:i $Pos$ = %vec2(640.0,248.0)
+					:i $dims$ = %vec2(660.0,46.0)
+					:i $just$ = :a{$center$$center$:a}
+					:i $internal_just$ = :a{$center$$center$:a}
+					:i $font$ = $fontgrid_title_a1$
+					:i $text$ = (%GLOBAL%$fail_song_props_prac$->$song_title$)
+					:i $rgba$ = :a{%i(245)%i(158)%i(11)%i(255):a}
+					:i $internal_scale$ = %f(0.82)
+					:i $fit_width$ = $scale each line if larger$
+					:i $fit_height$ = $scale down if larger$
+					:i $scale_mode$ = $proportional$
+					:i $z_priority$ = %i(520)
+				:i :s}
+				:i $CreateScreenElement$:s{
+					:i $parent$ = %GLOBAL%$kps$
+					:i $type$ = $TextBlockElement$
+					:i $Pos$ = %vec2(640.0,300.0)
+					:i $dims$ = %vec2(660.0,34.0)
+					:i $just$ = :a{$center$$center$:a}
+					:i $internal_just$ = :a{$center$$center$:a}
+					:i $font$ = $[2e5a5f81]$
+					:i $text$ = %GLOBAL%$prac_stat_line$
+					:i $rgba$ = :a{%i(228)%i(234)%i(244)%i(255):a}
+					:i $internal_scale$ = %f(0.58)
+					:i $fit_width$ = $scale each line if larger$
+					:i $fit_height$ = $scale down if larger$
+					:i $scale_mode$ = $proportional$
+					:i $z_priority$ = %i(520)
+				:i :s}
+			:i endif
+			:i if $ScreenElementExists$$id$ = $pu_warning_vmenu$
+				:i $pu_warning_vmenu$.$se_setprops$$rot_angle$ = %f(0.0)$z_priority$ = %i(560)
+			:i endif
+		:i endif
+		:i return
+	:i endif
+	:i if (~$[14710f34]$ = $[09982fd5]$)
+		:i $PopupElement$.$setprops$:s{
+			:i $PopupTitle_text$ = %GLOBAL%$Title$
+			:i $PopupTitle_rgba$ = ((~$g_menu_colors$)->$alert_red$)
+		:i :s}
+	:i elseif (~$[14710f34]$ = $[d3010702]$)
+		:i $PopupElement$.$setprops$:s{
+			:i $PopupTitle_text$ = %GLOBAL%$Title$
+			:i $PopupTitle_rgba$ = ((~$g_menu_colors$)->$alert_red$)
+		:i :s}
+	:i elseif (~$[14710f34]$ = $[048242db]$)
+		:i $PopupElement$.$setprops$:s{
+			:i $PopupTitle_text$ = %GLOBAL%$Title$
+			:i $PopupTitle_rgba$ = ((~$g_menu_colors$)->$alert_red$)
+		:i :s}
+	:i else
+		:i $PopupElement$.$setprops$:s{
+			:i $PopupTitle_text$ = %GLOBAL%$Title$
+			:i $PopupTitle_rgba$ = :a{%i(255)%i(255)%i(255)%i(200):a}
+		:i :s}
+	:i endif
+	:i if $GotParam$${StructQBKey textblock}$
+		:i $PopupElement$.$setprops$:s{
+			:i $PopupBody_text$ = (%GLOBAL%$textblock$->$text$)
+		:i :s}
+	:i endif
+	:i if $GotParam$${StructQBKey fail_song_props}$
+		:i $PopupElement$.$setprops$:s{
+			:i $dlog_fail_song_title_text$ = (%GLOBAL%$fail_song_props$->$song_title$)
+			:i $dlog_fail_song_percent_text$ = (%GLOBAL%$fail_song_props$->$percent_text$)
+			:i $dlog_fail_song_difficulty_text$ = (%GLOBAL%$fail_song_props$->$difficulty_text$)
+		:i :s}
+	:i endif
+	:i if $GotParam$${StructQBKey fail_song_props_prac}$
+		:i $PopupElement$.$setprops$${
+			StructInt dlog_fail_song_info_prac_alpha = 1
+			StructInt dlog_fail_song_info_alpha = 0
+		}$
+		:i $PopupElement$.$setprops$:s{
+			:i $dlog_fail_song_title_text$ = (%GLOBAL%$fail_song_props_prac$->$song_title$)
+			:i $dlog_fail_song_percent_prac_text$ = (%GLOBAL%$fail_song_props_prac$->$percent_text$)
+			:i $dlog_fail_song_difficulty_prac_text$ = (%GLOBAL%$fail_song_props_prac$->$difficulty_text$)
+		:i :s}
+	:i endif
+	:i endfunction
+]
+
+Script KineticPopup_OptionFocus [
+	:i $obj_getid$
+	:i if $ScreenElementExists$$id$ = :s{%GLOBAL%$ObjID$$child$ = $bg$:s}
+		:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$ObjID$$child$ = $bg$:s}$alpha$ = %f(1.0)$time$ = %f(0.10)
+	:i endif
+	:i if $ScreenElementExists$$id$ = :s{%GLOBAL%$ObjID$$child$ = $bar$:s}
+		:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$ObjID$$child$ = $bar$:s}$alpha$ = %f(1.0)$time$ = %f(0.08)
+	:i endif
+	:i if $ScreenElementExists$$id$ = :s{%GLOBAL%$ObjID$$child$ = $text$:s}
+		:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$ObjID$$child$ = $text$:s}$rgba$ = :a{%i(255)%i(255)%i(255)%i(255):a}$internal_scale$ = %f(0.90)$time$ = %f(0.10)
+	:i endif
+	:i endfunction
+]
+
+Script KineticPopup_OptionUnfocus [
+	:i $obj_getid$
+	:i if $ScreenElementExists$$id$ = :s{%GLOBAL%$ObjID$$child$ = $bg$:s}
+		:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$ObjID$$child$ = $bg$:s}$alpha$ = %f(0.0)$time$ = %f(0.08)
+	:i endif
+	:i if $ScreenElementExists$$id$ = :s{%GLOBAL%$ObjID$$child$ = $bar$:s}
+		:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$ObjID$$child$ = $bar$:s}$alpha$ = %f(0.0)$time$ = %f(0.08)
+	:i endif
+	:i if $ScreenElementExists$$id$ = :s{%GLOBAL%$ObjID$$child$ = $text$:s}
+		:i $SetScreenElementProps$$id$ = :s{%GLOBAL%$ObjID$$child$ = $text$:s}$rgba$ = :a{%i(192)%i(198)%i(214)%i(215):a}$internal_scale$ = %f(0.80)$time$ = %f(0.08)
+	:i endif
+	:i endfunction
+]
+
+Script create_popup_warning_menu_option [
+	:i %GLOBAL%$func_params$ = :s{:s}
+	:i if $StructureContains$$structure$ = %GLOBAL%$option$$func_params$
+		:i %GLOBAL%$func_params$ = (%GLOBAL%$option$->$func_params$)
+	:i endif
+	:i $opt_func$ = $NullScript$
+	:i if $StructureContains$$structure$ = %GLOBAL%$option$$func$
+		:i $opt_func$ = (%GLOBAL%$option$->$func$)
+	:i endif
+	:i $sound_func$ = $generic_menu_pad_choose_sound$
+	:i if $StructureContains$$structure$ = %GLOBAL%$option$$sound_func$
+		:i $sound_func$ = (%GLOBAL%$option$->$sound_func$)
+	:i endif
+	:i if $StructureContains$$structure$ = %GLOBAL%$option$$no_sound$
+		:i $sound_func$ = $NullScript$
+	:i endif
+	:i if (~$[14710f34]$ = $kinetic_slash$)
+		:i $CreateScreenElement$:s{
+			:i $type$ = $ContainerElement$
+			:i $parent$ = %GLOBAL%$parent$
+			:i $dims$ = %vec2(500.0,56.0)
+			:i $just$ = :a{$center$$center$:a}
+			:i $z_priority$ = %i(565)
+			:i $event_handlers$ = :a{
+				:i :s{$focus$$KineticPopup_OptionFocus$:s}
+				:i :s{$unfocus$$KineticPopup_OptionUnfocus$:s}
+				:i :s{$pad_choose$%GLOBAL%$sound_func$:s}
+				:i :s{$pad_choose$%GLOBAL%$opt_func$$params$ = %GLOBAL%$func_params$:s}
+			:i :a}
+		:i :s}
+		:i $opt_cont$ = %GLOBAL%$id$
+		:i $CreateScreenElement$:s{
+			:i $parent$ = %GLOBAL%$opt_cont$
+			:i $local_id$ = $bg$
+			:i $type$ = $SpriteElement$
+			:i $Pos$ = %vec2(250.0,28.0)
+			:i $dims$ = %vec2(500.0,48.0)
+			:i $just$ = :a{$center$$center$:a}
+			:i $texture$ = $white$
+			:i $rgba$ = :a{%i(118)%i(24)%i(44)%i(230):a}
+			:i $alpha$ = %f(0.0)
+			:i $z_priority$ = %i(566)
+		:i :s}
+		:i $CreateScreenElement$:s{
+			:i $parent$ = %GLOBAL%$opt_cont$
+			:i $local_id$ = $bar$
+			:i $type$ = $SpriteElement$
+			:i $Pos$ = %vec2(0.0,28.0)
+			:i $dims$ = %vec2(5.0,48.0)
+			:i $just$ = :a{$left$$center$:a}
+			:i $texture$ = $white$
+			:i $rgba$ = :a{%i(244)%i(63)%i(94)%i(255):a}
+			:i $alpha$ = %f(0.0)
+			:i $z_priority$ = %i(567)
+		:i :s}
+		:i $CreateScreenElement$:s{
+			:i $parent$ = %GLOBAL%$opt_cont$
+			:i $local_id$ = $text$
+			:i $type$ = $TextBlockElement$
+			:i $Pos$ = %vec2(250.0,28.0)
+			:i $dims$ = %vec2(476.0,44.0)
+			:i $just$ = :a{$center$$center$:a}
+			:i $internal_just$ = :a{$center$$center$:a}
+			:i $font$ = $fontgrid_title_a1$
+			:i $text$ = (%GLOBAL%$option$->$text$)
+			:i $rgba$ = :a{%i(192)%i(198)%i(214)%i(215):a}
+			:i $internal_scale$ = %f(0.80)
+			:i $fit_width$ = $scale each line if larger$
+			:i $fit_height$ = $scale down if larger$
+			:i $scale_mode$ = $proportional$
+			:i $z_priority$ = %i(568)
+		:i :s}
+		:i if $StructureContains$$structure$ = %GLOBAL%$option$$not_focusable$
+			:i %GLOBAL%$opt_cont$.$se_setprops$$non_focusable$
+		:i endif
+		:i return
+	:i endif
+	:i %GLOBAL%$focus_params$ = :s{$use_highlight$ = %i(0):s}
+	:i if (~$g_using_alt_popup_bg$ = %i(1))
+		:i $set_unfocus_color$$rgba$ = ((~$g_menu_colors$)->$black$)
+	:i else
+		:i $set_unfocus_color$$rgba$ = (~$default_menu_unfocus_color$)
+	:i endif
+	:i $CreateScreenElement$:s{
+		:i $type$ = $TextBlockElement$
+		:i $dims$ = %GLOBAL%$dims$
+		:i $font$ = (~$popup_warning_menu_font$)
+		:i $parent$ = %GLOBAL%$parent$
+		:i $local_id$ = $text$
+		:i $rgba$ = (~$menu_unfocus_color$)
+		:i $font_spacing$ = %i(0)
+		:i $just$ = :a{$center$$center$:a}
+		:i $internal_just$ = :a{$center$$center$:a}
+		:i $z_priority$ = (%GLOBAL%$z$ + %i(1))
+		:i (%GLOBAL%$option$)
+		:i $fit_width$ = $scale each line if larger$
+		:i $fit_height$ = $scale to fit$
+		:i $scale_mode$ = $per axis$
+		:i $event_handlers$ = :a{
+			:i :s{$focus$$menu_popup_focus$$params$ = %GLOBAL%$focus_params$:s}
+			:i :s{$unfocus$$menu_popup_unfocus$$params$ = %GLOBAL%$focus_params$:s}
+			:i :s{$pad_choose$%GLOBAL%$sound_func$:s}
+			:i :s{$pad_choose$(%GLOBAL%$option$->$func$)$params$ = %GLOBAL%$func_params$:s}
+		:i :a}
+	:i :s}
+	:i if $StructureContains$$structure$ = %GLOBAL%$option$$not_focusable$
+		:i %GLOBAL%$id$.$se_setprops$$non_focusable$$rgba$ = ((~$g_menu_colors$)->$alert_red$)
+	:i endif
+	:i endfunction
+]
+
+
+

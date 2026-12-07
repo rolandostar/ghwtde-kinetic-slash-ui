@@ -1,7 +1,7 @@
 Unknown [GHWT_HEADER]
 
 SectionInteger kinetic_ui_loaded 1
-SectionString kinetic_ui_version "1.1.0"
+SectionString kinetic_ui_version "1.1.1"
 SectionInteger kinetic_fc_tex_loaded 0
 SectionInteger kinetic_gm_is_career 0
 SectionInteger kinetic_last_mm_idx 0
@@ -4219,7 +4219,7 @@ Script KineticPopup_OptionUnfocus [
 ]
 
 Script create_popup_warning_menu_option [
-	:i %GLOBAL%$func_params$ = :s{:s}
+	:i $RemoveParameter$${StructQBKey func_params}$
 	:i if $StructureContains$$structure$ = %GLOBAL%$option$$func_params$
 		:i %GLOBAL%$func_params$ = (%GLOBAL%$option$->$func_params$)
 	:i endif
@@ -4320,7 +4320,7 @@ Script create_popup_warning_menu_option [
 			:i :s{$focus$$menu_popup_focus$$params$ = %GLOBAL%$focus_params$:s}
 			:i :s{$unfocus$$menu_popup_unfocus$$params$ = %GLOBAL%$focus_params$:s}
 			:i :s{$pad_choose$%GLOBAL%$sound_func$:s}
-			:i :s{$pad_choose$(%GLOBAL%$option$->$func$)$params$ = %GLOBAL%$func_params$:s}
+			:i :s{$pad_choose$%GLOBAL%$opt_func$$params$ = %GLOBAL%$func_params$:s}
 		:i :a}
 	:i :s}
 	:i if $StructureContains$$structure$ = %GLOBAL%$option$$not_focusable$

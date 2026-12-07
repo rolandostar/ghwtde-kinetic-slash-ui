@@ -2,6 +2,8 @@
 
 A 16:9 widescreen frontend & setlist UI overhaul for **Guitar Hero World Tour: Definitive Edition**.
 
+![Kinetic Slash UI Main Menu](assets/preview_mainmenu.png)
+
 ## Features
 - Redesigned Main Menu, Quickplay / Career Mode Select, Difficulty Select, Practice Mode, Options, Pre-Song Quickplay Options, and native Menu Popup theme.
 - 16:9 widescreen Setlist with per-song star ratings, custom gold FC medal icon (`kinetic_fc_medal.img.xen`), and comma-formatted high scores for all 5 difficulties (Beginner through Expert).
